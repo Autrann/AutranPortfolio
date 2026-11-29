@@ -17,6 +17,9 @@
   color-scheme: light dark;
   --bg-primary: #F2F2EE;
   --bg-secondary: #E7E7E1;
+  --surface-layer-1: #FAFAF7;
+  --surface-layer-2: #F0F0EB;
+  --surface-layer-3: #E6E6DF;
   --text-primary: #111111;
   --text-secondary: #555555;
   --border-color: rgba(17, 17, 17, 0.12);
@@ -35,6 +38,9 @@ html.dark {
   color-scheme: dark;
   --bg-primary: #0D0D0F;
   --bg-secondary: #141416;
+  --surface-layer-1: #131317;
+  --surface-layer-2: #18181D;
+  --surface-layer-3: #1E1E24;
   --text-primary: #F2F2EE;
   --text-secondary: #A1A1AA;
   --border-color: rgba(242, 242, 238, 0.12);

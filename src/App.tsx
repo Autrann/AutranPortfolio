@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { AboutIntro } from './components/AboutIntro'
+import { Education } from './components/Education'
 import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
 import { Navigation } from './components/Navigation'
@@ -54,6 +55,7 @@ export default function App() {
         <AboutIntro />
         <ExperienceStack />
         <TechStack />
+        <Education />
       </main>
     </>
   )

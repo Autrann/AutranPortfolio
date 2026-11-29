@@ -5,17 +5,27 @@ import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
 import { Navigation } from './components/Navigation'
 import { Preloader } from './components/Preloader'
+import { ProjectModal } from './components/ProjectModal'
+import { ProjectsShowcase } from './components/ProjectsShowcase'
 import { TechStack } from './components/TechStack'
+import type { ProjectEntry } from './data/portfolioData'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 export default function App() {
   const [isPreloading, setIsPreloading] = useState(true)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null)
 
-  const lenisRef = useSmoothScroll({ locked: isPreloading || isMenuOpen })
+  const lenisRef = useSmoothScroll({
+    locked: isPreloading || isMenuOpen || activeProject !== null,
+  })
 
   const handlePreloaderComplete = useCallback(() => {
     setIsPreloading(false)
+  }, [])
+
+  const handleCloseProject = useCallback(() => {
+    setActiveProject(null)
   }, [])
 
   const handleNavigate = useCallback(
@@ -56,7 +66,14 @@ export default function App() {
         <ExperienceStack />
         <TechStack />
         <Education />
+        <ProjectsShowcase onSelectProject={setActiveProject} />
       </main>
+
+      <ProjectModal
+        project={activeProject}
+        onClose={handleCloseProject}
+        onNavigateToSection={handleNavigate}
+      />
     </>
   )
 }

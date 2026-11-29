@@ -23,11 +23,13 @@ interface ProjectModalProps {
 function FigmaDemo({
   figmaUrl,
   title,
+  notice,
   loadingLabel,
   openLabel,
 }: {
   figmaUrl: string
   title: string
+  notice: string
   loadingLabel: string
   openLabel: string
 }) {
@@ -36,6 +38,17 @@ function FigmaDemo({
 
   return (
     <div className="flex flex-col items-center gap-6">
+      {/* Discreet live-embed notice bar */}
+      <div className="flex w-full max-w-xl items-start gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--surface-layer-1)] px-4 py-3 text-left">
+        <span className="relative mt-1 flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-70 motion-safe:animate-ping" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
+        </span>
+        <p className="font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
+          {notice}
+        </p>
+      </div>
+
       {/* Minimalist smartphone frame */}
       <div className="relative w-full max-w-[360px] rounded-[2.6rem] border-[6px] border-[#1F1F24] bg-[#0D0D0F] p-2.5 shadow-2xl">
         {/* Top speaker notch */}
@@ -639,6 +652,7 @@ export function ProjectModal({
               <FigmaDemo
                 figmaUrl={project.figmaUrl}
                 title={localize(project.title, language)}
+                notice={t.projects.figmaNotice}
                 loadingLabel={t.projects.figmaLoading}
                 openLabel={t.projects.openFigma}
               />

@@ -68,6 +68,7 @@ export interface TranslationDictionary {
     solutionLabel: string
     stackLabel: string
     interactiveDemoLabel: string
+    figmaNotice: string
     figmaLoading: string
     galleryPrev: string
     galleryNext: string
@@ -154,6 +155,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       solutionLabel: 'Solución',
       stackLabel: 'Tecnologías',
       interactiveDemoLabel: 'Demo & Arquitectura',
+      figmaNotice:
+        'Vista directa e interactiva del prototipo en Figma — puedes navegar las pantallas aquí mismo. Puede tardar unos segundos en cargar.',
       figmaLoading: 'Cargando prototipo interactivo de Figma…',
       galleryPrev: 'Pantalla anterior',
       galleryNext: 'Pantalla siguiente',
@@ -239,6 +242,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       solutionLabel: 'Solution',
       stackLabel: 'Technologies',
       interactiveDemoLabel: 'Demo & Architecture',
+      figmaNotice:
+        'Live interactive Figma prototype — you can navigate the screens right here. It may take a few seconds to load.',
       figmaLoading: 'Loading interactive Figma prototype…',
       galleryPrev: 'Previous screen',
       galleryNext: 'Next screen',

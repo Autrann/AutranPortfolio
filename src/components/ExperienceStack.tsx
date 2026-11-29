@@ -79,7 +79,7 @@ export function ExperienceStack() {
         </div>
 
         {/* Stacking architectural panels */}
-        <div className="relative flex flex-col gap-8 sm:gap-10 lg:gap-12">
+        <div className="relative flex flex-col gap-6 sm:gap-8 lg:gap-10">
           {EXPERIENCE_DATA.map((item, index) => {
             const bgClass =
               LAYER_BACKGROUNDS[index % LAYER_BACKGROUNDS.length]
@@ -90,7 +90,7 @@ export function ExperienceStack() {
                 ref={(el) => {
                   wrapperRefs.current[index] = el
                 }}
-                className="sticky top-16 md:top-20"
+                className="sticky top-14 md:top-16"
                 style={{
                   zIndex: index + 1,
                 }}
@@ -99,11 +99,11 @@ export function ExperienceStack() {
                   ref={(el) => {
                     cardRefs.current[index] = el
                   }}
-                  className={`flex w-full flex-col justify-between gap-8 rounded-2xl border border-[var(--border-color)] p-6 transition-colors duration-500 will-change-transform sm:rounded-3xl sm:p-10 lg:min-h-[68svh] lg:p-14 ${bgClass}`}
+                  className={`flex w-full flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] p-5 transition-colors duration-500 will-change-transform sm:gap-5 sm:rounded-3xl sm:p-8 lg:max-h-[82svh] lg:min-h-[56svh] lg:gap-4 lg:px-11 lg:py-8 ${bgClass}`}
                 >
                   {/* Top metadata & role header */}
-                  <div className="space-y-5">
-                    <div className="flex flex-col gap-1.5 font-mono text-[11px] tracking-[0.14em] uppercase sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-2.5 lg:space-y-3">
+                    <div className="flex flex-col gap-1 font-mono text-[11px] tracking-[0.14em] uppercase sm:flex-row sm:items-center sm:justify-between">
                       <span className="text-[var(--accent)]">
                         {localize(item.period, language)}
                       </span>
@@ -112,36 +112,36 @@ export function ExperienceStack() {
                       </span>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <h3 className="text-[clamp(1.5rem,3.3vw,2.85rem)] leading-[1.08] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500">
+                    <div className="space-y-1">
+                      <h3 className="text-[clamp(1.45rem,2.8vw,2.45rem)] leading-[1.08] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500">
                         {localize(item.company, language)}
                       </h3>
-                      <p className="text-base font-medium text-[var(--text-secondary)] transition-colors duration-500 sm:text-xl">
+                      <p className="text-sm font-medium text-[var(--text-secondary)] transition-colors duration-500 sm:text-lg">
                         {item.role}
                       </p>
                     </div>
                   </div>
 
                   {/* Focus & key achievements */}
-                  <div className="grid gap-8 border-t border-[var(--border-color)] pt-6 sm:pt-8 lg:grid-cols-12 lg:gap-12">
+                  <div className="grid gap-5 border-t border-[var(--border-color)] pt-4 sm:pt-5 lg:grid-cols-12 lg:gap-10">
                     <div className="lg:col-span-5">
-                      <p className="text-base leading-relaxed text-[var(--text-primary)] transition-colors duration-500 sm:text-lg">
+                      <p className="text-sm leading-relaxed text-[var(--text-primary)] transition-colors duration-500 sm:text-base">
                         {localize(item.focus, language)}
                       </p>
                     </div>
 
-                    <div className="space-y-4 lg:col-span-7">
+                    <div className="space-y-2.5 lg:col-span-7">
                       <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
                         {t.experience.highlightsLabel}
                       </p>
-                      <ul className="space-y-3.5">
+                      <ul className="space-y-2 lg:space-y-2.5">
                         {item.highlights[language].map((highlight, hIdx) => (
                           <li
                             key={hIdx}
-                            className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] transition-colors duration-500 sm:text-[15px]"
+                            className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-secondary)] transition-colors duration-500"
                           >
                             <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                               aria-hidden="true"
                             />
                             <span>{highlight}</span>
@@ -152,11 +152,11 @@ export function ExperienceStack() {
                   </div>
 
                   {/* Technical tools in JetBrains Mono */}
-                  <div className="flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-5">
+                  <div className="flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-4">
                     {item.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-[var(--border-color)] px-3 py-1 font-mono text-[11px] tracking-[0.04em] text-[var(--text-secondary)] transition-colors duration-300"
+                        className="rounded-full border border-[var(--border-color)] px-3 py-1 font-mono text-[11px] tracking-[0.04em] text-[var(--text-primary)] transition-colors duration-300"
                       >
                         {tool}
                       </span>

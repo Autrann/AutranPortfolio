@@ -41,6 +41,41 @@ export interface EducationProfile {
   recognitions: readonly RecognitionItem[]
 }
 
+export type ProjectDemoType = 'workflow' | 'figma' | 'gallery' | 'meta'
+
+export interface WorkflowStep {
+  id: string
+  title: LocalizedText
+  summary: LocalizedText
+  frontend: LocalizedText
+  backend: LocalizedText
+}
+
+export interface ProjectEntry {
+  id: string
+  title: LocalizedText
+  role: LocalizedText
+  year: string
+  description: LocalizedText
+  problem: LocalizedText
+  solution: LocalizedText
+  /** Edita esta lista para agregar o quitar herramientas del proyecto */
+  tools: readonly string[]
+  demoType: ProjectDemoType
+  /** URL en vivo del proyecto (si aplica) */
+  liveUrl?: string
+  /** URL del prototipo interactivo de Figma (si aplica) */
+  figmaUrl?: string
+  /** Rutas de capturas dentro de public/ (ej. '/projects/gofitSS1.jpg') */
+  images?: readonly string[]
+  /** Pasos interactivos para demos tipo 'workflow' */
+  workflowSteps?: readonly WorkflowStep[]
+  /** Tono de superficie mate para la vista previa flotante */
+  previewSurface: string
+  /** Etiqueta técnica corta mostrada en el preview */
+  previewMeta: LocalizedText
+}
+
 /**
  * Helper para resolver texto localizado según el idioma activo.
  */
@@ -236,3 +271,221 @@ export const EDUCATION_DATA: EducationProfile = {
     },
   ],
 }
+
+// ============================================================================
+// PROYECTOS DESTACADOS (SHOWCASE + CASE STUDY MODAL)
+// ============================================================================
+export const PROJECTS_DATA: readonly ProjectEntry[] = [
+  {
+    id: 'uaslp-constancias',
+    title: {
+      es: 'Sistema de Constancias UASLP',
+      en: 'UASLP Certificates System',
+    },
+    role: {
+      es: 'Fullstack Web System — Producción Institucional',
+      en: 'Fullstack Web System — Institutional Production',
+    },
+    year: '2025',
+    description: {
+      es: 'Plataforma oficial para que alumnos de la Facultad de Ingeniería UASLP soliciten y gestionen sus constancias de estudios completamente en línea.',
+      en: 'Official platform enabling UASLP Faculty of Engineering students to request and manage academic certificates completely online.',
+    },
+    problem: {
+      es: 'El trámite tradicional requería filas presenciales, validación manual de estatus académico y seguimiento fragmentado en ventanilla escolar.',
+      en: 'The traditional process required in-person queues, manual academic status checks, and fragmented follow-up at administrative desks.',
+    },
+    solution: {
+      es: 'Arquitectura web en producción sobre Ubuntu Server con autenticación institucional, generación de solicitudes trazables, validación en base de datos y emisión digital automatizada.',
+      en: 'Production web architecture on Ubuntu Server with institutional authentication, traceable requests, database validation, and automated digital certificate issuance.',
+    },
+    tools: ['PHP', 'Laravel', 'MySQL', 'Ubuntu Server', 'JavaScript'],
+    demoType: 'workflow',
+    liveUrl:
+      'https://servicios.ing.uaslp.mx/gtm/projects/constancias/views/login.php',
+    previewSurface: '#17191E',
+    previewMeta: {
+      es: 'Producción · Facultad de Ingeniería',
+      en: 'Production · Faculty of Engineering',
+    },
+    workflowSteps: [
+      {
+        id: 'auth',
+        title: {
+          es: 'Autenticación',
+          en: 'Authentication',
+        },
+        summary: {
+          es: 'El alumno ingresa con sus credenciales institucionales UASLP en una sesión protegida.',
+          en: 'Students sign in with their UASLP institutional credentials inside a protected session.',
+        },
+        frontend: {
+          es: 'Formulario validado en cliente con feedback inmediato de errores y protección contra envíos duplicados.',
+          en: 'Client-validated login form with immediate error feedback and duplicate-submit protection.',
+        },
+        backend: {
+          es: 'Verificación de credenciales, emisión de sesión segura y consulta del perfil académico activo en MySQL.',
+          en: 'Credential verification, secure session issuance, and active academic profile lookup in MySQL.',
+        },
+      },
+      {
+        id: 'request',
+        title: {
+          es: 'Solicitud en Línea',
+          en: 'Online Request',
+        },
+        summary: {
+          es: 'Selección del tipo de constancia requerida con previsualización de datos del estudiante.',
+          en: 'Selection of the required certificate type with live preview of student metadata.',
+        },
+        frontend: {
+          es: 'Selector dinámico de trámites y resumen en tiempo real antes de confirmar el folio.',
+          en: 'Dynamic certificate selector and real-time summary before confirming the request ticket.',
+        },
+        backend: {
+          es: 'Registro transaccional del folio en MySQL, control de duplicados y bitácora de auditoría.',
+          en: 'Transactional ticket creation in MySQL, duplicate guards, and audit logging.',
+        },
+      },
+      {
+        id: 'validation',
+        title: {
+          es: 'Validación Institucional',
+          en: 'Institutional Validation',
+        },
+        summary: {
+          es: 'Verificación automática de inscripción vigente, créditos y reglas administrativas de la facultad.',
+          en: 'Automated verification of active enrollment, credits, and faculty administrative rules.',
+        },
+        frontend: {
+          es: 'Indicador claro de estado del trámite con actualización sin recargar toda la vista.',
+          en: 'Clear status tracker updating request progress without full page reloads.',
+        },
+        backend: {
+          es: 'Reglas de negocio en PHP/Laravel validando estatus escolar y firma de integridad en servidor Ubuntu.',
+          en: 'PHP/Laravel business rules validating enrollment status and integrity signatures on Ubuntu Server.',
+        },
+      },
+      {
+        id: 'issuance',
+        title: {
+          es: 'Emisión Digital',
+          en: 'Digital Issuance',
+        },
+        summary: {
+          es: 'Generación del documento oficial listo para descarga y verificación administrativa.',
+          en: 'Generation of the official document ready for download and administrative verification.',
+        },
+        frontend: {
+          es: 'Descarga directa del comprobante e historial consultable desde cualquier dispositivo.',
+          en: 'Direct document download and accessible request history across desktop and mobile.',
+        },
+        backend: {
+          es: 'Renderizado estructurado del documento, sellado con identificador único y archivo histórico.',
+          en: 'Structured document rendering, unique identifier stamping, and historical archival.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'pennypal',
+    title: {
+      es: 'PennyPal',
+      en: 'PennyPal',
+    },
+    role: {
+      es: 'Mobile App — Flutter',
+      en: 'Mobile App — Flutter',
+    },
+    year: '2025',
+    description: {
+      es: 'Aplicación móvil de finanzas personales con gestión de usuarios, consumo de APIs y base de datos.',
+      en: 'Personal finance mobile application with user management, REST API consumption, and database persistence.',
+    },
+    problem: {
+      es: 'Muchas apps de gastos personales saturan al usuario con menús complejos, provocando abandono en los primeros días.',
+      en: 'Many personal finance apps overwhelm users with complex menus, leading to drop-off within the first few days.',
+    },
+    solution: {
+      es: 'Experiencia móvil fluida en Flutter centrada en registro rápido de ingresos y egresos, cuentas sincronizadas mediante APIs REST y visualización clara de presupuestos.',
+      en: 'Streamlined Flutter mobile experience focused on rapid expense logging, REST API-synced accounts, and clear budget visibility.',
+    },
+    tools: ['Flutter', 'Dart', 'REST APIs', 'Database', 'Figma'],
+    demoType: 'figma',
+    figmaUrl:
+      'https://www.figma.com/proto/yiUZuEBQ16H5hMqLWgCjdx/PennyPal?node-id=4-19&t=I99KydMoaX4if3Ex-1&starting-point-node-id=4%3A19',
+    previewSurface: '#181D1A',
+    previewMeta: {
+      es: 'Prototipo Interactivo · Figma',
+      en: 'Interactive Prototype · Figma',
+    },
+  },
+  {
+    id: 'gofit',
+    title: {
+      es: 'GoFit',
+      en: 'GoFit',
+    },
+    role: {
+      es: 'Mobile App — React Native',
+      en: 'Mobile App — React Native',
+    },
+    year: '2024',
+    description: {
+      es: 'Aplicación móvil fitness con gestión de base de datos, rutinas y notificaciones push.',
+      en: 'Fitness mobile application with database management, workout routines, and push notifications.',
+    },
+    problem: {
+      es: 'Mantener consistencia en rutinas de entrenamiento requiere seguimiento ágil de sesiones y recordatorios oportunos sin fricción.',
+      en: 'Staying consistent with training routines requires fast session tracking and timely, frictionless reminders.',
+    },
+    solution: {
+      es: 'App construida en React Native y TypeScript con rutinas estructuradas, persistencia en base de datos y sistema de notificaciones push para hábitos diarios.',
+      en: 'Built with React Native and TypeScript featuring structured workout routines, database persistence, and push notifications for daily habits.',
+    },
+    tools: ['React Native', 'TypeScript', 'Database', 'Push Notifications'],
+    demoType: 'gallery',
+    /** Agrega o quita rutas aquí y el visor de GoFit se actualiza automáticamente */
+    images: [
+      '/projects/gofitSS1.jpg',
+      '/projects/gofitSS2.jpg',
+      '/projects/gofitSS3.jpg',
+    ],
+    previewSurface: '#1D1A18',
+    previewMeta: {
+      es: 'Galería Móvil · React Native',
+      en: 'Mobile Gallery · React Native',
+    },
+  },
+  {
+    id: 'meta-portfolio',
+    title: {
+      es: 'Este Portafolio — Under the Hood',
+      en: 'This Portfolio — Under the Hood',
+    },
+    role: {
+      es: 'Creative Development / Interactive Web',
+      en: 'Creative Development / Interactive Web',
+    },
+    year: '2026',
+    description: {
+      es: 'Caso de estudio técnico sobre la arquitectura, animaciones GSAP, Three.js y rendimiento de este mismo sitio.',
+      en: 'Technical case study on the architecture, GSAP choreography, Three.js sculpture, and performance of this very site.',
+    },
+    problem: {
+      es: 'Combinar WebGL en tiempo real, smooth scroll con Lenis y animaciones complejas manteniendo 60 FPS, accesibilidad y estética editorial suiza en móvil y desktop.',
+      en: 'Combining real-time WebGL, Lenis smooth scroll, and complex choreography while preserving 60 FPS, accessibility, and Swiss editorial restraint across mobile and desktop.',
+    },
+    solution: {
+      es: 'Sistema modular en React + TypeScript con GSAP ScrollTrigger sincronizado al ticker de Lenis, escultura 3D reactiva al tema y variables CSS nativas sin flash de hidratación.',
+      en: 'Modular React + TypeScript architecture syncing GSAP ScrollTrigger to the Lenis ticker, theme-reactive 3D sculpture, and zero-FOUC native CSS theme tokens.',
+    },
+    tools: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Lenis'],
+    demoType: 'meta',
+    previewSurface: '#141416',
+    previewMeta: {
+      es: 'Arquitectura · 60 FPS WebGL + GSAP',
+      en: 'Architecture · 60 FPS WebGL + GSAP',
+    },
+  },
+]

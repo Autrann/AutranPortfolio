@@ -56,6 +56,31 @@ export interface TranslationDictionary {
     eyebrow: string
     recognitionsLabel: string
   }
+  projects: {
+    eyebrow: string
+    heading: string
+    viewBadge: string
+    tapToExplore: string
+    closeModal: string
+    visitLive: string
+    openFigma: string
+    problemLabel: string
+    solutionLabel: string
+    stackLabel: string
+    interactiveDemoLabel: string
+    figmaLoading: string
+    galleryPrev: string
+    galleryNext: string
+    galleryFallbackTitle: string
+    galleryFallbackHint: string
+    workflowInstruction: string
+    workflowFrontend: string
+    workflowBackend: string
+    metaTeaserLabel: string
+    metaTeaserTitle: string
+    metaTeaserBody: string
+    metaTeaserCta: string
+  }
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
@@ -117,6 +142,32 @@ export const translations: Record<Language, TranslationDictionary> = {
       eyebrow: 'Educación',
       recognitionsLabel: 'Reconocimientos & Certificaciones',
     },
+    projects: {
+      eyebrow: 'Proyectos Seleccionados',
+      heading: 'Sistemas, aplicaciones y experimentos interactivos.',
+      viewBadge: 'Ver',
+      tapToExplore: 'Explorar caso',
+      closeModal: 'Cerrar visor de proyecto',
+      visitLive: 'Abrir sistema en vivo',
+      openFigma: 'Abrir en Figma',
+      problemLabel: 'Reto',
+      solutionLabel: 'Solución',
+      stackLabel: 'Tecnologías',
+      interactiveDemoLabel: 'Demo & Arquitectura',
+      figmaLoading: 'Cargando prototipo interactivo de Figma…',
+      galleryPrev: 'Pantalla anterior',
+      galleryNext: 'Pantalla siguiente',
+      galleryFallbackTitle: 'Captura pendiente',
+      galleryFallbackHint: 'Coloca tu imagen en',
+      workflowInstruction: 'Selecciona cada fase para inspeccionar el flujo técnico',
+      workflowFrontend: 'Frontend',
+      workflowBackend: 'Backend & Servidor',
+      metaTeaserLabel: 'Próxima sección técnica',
+      metaTeaserTitle: 'Desglose interactivo en construcción',
+      metaTeaserBody:
+        'El análisis completo de arquitectura, sincronización Lenis + GSAP, iluminación procedural de Three.js y métricas de rendimiento se desplegará en la sección "Bajo el Capó".',
+      metaTeaserCta: 'Ir a Bajo el Capó',
+    },
   },
   en: {
     nav: {
@@ -175,6 +226,32 @@ export const translations: Record<Language, TranslationDictionary> = {
     education: {
       eyebrow: 'Education',
       recognitionsLabel: 'Recognitions & Certifications',
+    },
+    projects: {
+      eyebrow: 'Selected Work',
+      heading: 'Systems, applications, and interactive builds.',
+      viewBadge: 'View',
+      tapToExplore: 'Explore case',
+      closeModal: 'Close project viewer',
+      visitLive: 'Open live system',
+      openFigma: 'Open in Figma',
+      problemLabel: 'Challenge',
+      solutionLabel: 'Solution',
+      stackLabel: 'Technologies',
+      interactiveDemoLabel: 'Demo & Architecture',
+      figmaLoading: 'Loading interactive Figma prototype…',
+      galleryPrev: 'Previous screen',
+      galleryNext: 'Next screen',
+      galleryFallbackTitle: 'Screenshot pending',
+      galleryFallbackHint: 'Place your image at',
+      workflowInstruction: 'Select any stage to inspect the technical flow',
+      workflowFrontend: 'Frontend',
+      workflowBackend: 'Backend & Server',
+      metaTeaserLabel: 'Upcoming technical deep-dive',
+      metaTeaserTitle: 'Interactive breakdown coming next',
+      metaTeaserBody:
+        'The complete breakdown of architecture, Lenis + GSAP ticker sync, procedural Three.js lighting, and frame-rate budgets lives in the "Under the Hood" section.',
+      metaTeaserCta: 'Jump to Under the Hood',
     },
   },
 }

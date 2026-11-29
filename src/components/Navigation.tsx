@@ -1,0 +1,418 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { Magnetic } from './Magnetic'
+
+interface NavItem {
+  id: string
+  index: string
+  label: string
+  href: string
+}
+
+const NAV_ITEMS: readonly NavItem[] = [
+  { id: 'home', index: '01', label: 'Home', href: '#home' },
+  { id: 'about', index: '02', label: 'About', href: '#about' },
+  { id: 'work', index: '03', label: 'Work', href: '#work' },
+  { id: 'under-the-hood', index: '04', label: 'Under the Hood', href: '#under-the-hood' },
+  { id: 'contact', index: '05', label: 'Contact', href: '#contact' },
+]
+
+interface NavigationProps {
+  isOpen: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const backdropRef = useRef<HTMLDivElement | null>(null)
+  const panelRef = useRef<HTMLElement | null>(null)
+  const curvePathRef = useRef<SVGPathElement | null>(null)
+  const linkListRef = useRef<HTMLUListElement | null>(null)
+  const linkItemRefs = useRef<Array<HTMLLIElement | null>>([])
+  const indicatorRef = useRef<HTMLSpanElement | null>(null)
+  const toggleButtonRef = useRef<HTMLButtonElement | null>(null)
+  const ctxRef = useRef<gsap.Context | null>(null)
+  const hasMountedRef = useRef(false)
+
+  const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id)
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [viewportHeight, setViewportHeight] = useState(() =>
+    typeof window !== 'undefined' ? window.innerHeight : 900,
+  )
+
+  const currentIndicatorId = hoveredId ?? activeId
+
+  const closeMenu = useCallback(() => {
+    onOpenChange(false)
+    toggleButtonRef.current?.focus()
+  }, [onOpenChange])
+
+  // Track viewport height for the left-edge SVG curve
+  useEffect(() => {
+    const handleResize = () => {
+      setViewportHeight(window.innerHeight)
+    }
+
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  // Close menu on Escape key
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMenu()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, closeMenu])
+
+  // Create a single GSAP context for the component lifecycle and set initial closed state
+  useEffect(() => {
+    const panel = panelRef.current
+    const backdrop = backdropRef.current
+    if (!panel || !backdrop) return
+
+    const ctx = gsap.context(() => {
+      gsap.set(panel, { xPercent: 100, x: 100 })
+      gsap.set(backdrop, { opacity: 0, pointerEvents: 'none' })
+    }, rootRef)
+
+    ctxRef.current = ctx
+
+    return () => {
+      ctx.revert()
+      ctxRef.current = null
+    }
+  }, [])
+
+  // Animate drawer entry and exit with curved left SVG edge
+  useEffect(() => {
+    const panel = panelRef.current
+    const backdrop = backdropRef.current
+    const pathEl = curvePathRef.current
+    const ctx = ctxRef.current
+    if (!panel || !backdrop || !pathEl || !ctx) return
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true
+      return
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    const h = window.innerHeight
+    const curvedPath = `M100 0 L100 ${h} Q-100 ${h / 2} 100 0`
+    const flatPath = `M100 0 L100 ${h} Q100 ${h / 2} 100 0`
+
+    const linkElements = linkItemRefs.current.filter(
+      (el): el is HTMLLIElement => el !== null,
+    )
+
+    ctx.add(() => {
+      gsap.killTweensOf([panel, backdrop, pathEl, ...linkElements])
+
+      if (prefersReducedMotion) {
+        if (isOpen) {
+          gsap.set(panel, { xPercent: 0, x: 0 })
+          gsap.set(pathEl, { attr: { d: flatPath } })
+          gsap.set(backdrop, { opacity: 1, pointerEvents: 'auto' })
+          gsap.set(linkElements, { opacity: 1, x: 0 })
+        } else {
+          gsap.set(panel, { xPercent: 100, x: 100 })
+          gsap.set(pathEl, { attr: { d: curvedPath } })
+          gsap.set(backdrop, { opacity: 0, pointerEvents: 'none' })
+        }
+        return
+      }
+
+      if (isOpen) {
+        gsap.set(pathEl, { attr: { d: curvedPath } })
+
+        const tl = gsap.timeline()
+        tl.to(
+          backdrop,
+          {
+            opacity: 1,
+            pointerEvents: 'auto',
+            duration: 0.5,
+            ease: 'power2.out',
+          },
+          0,
+        )
+          .to(
+            panel,
+            {
+              xPercent: 0,
+              x: 0,
+              duration: 0.85,
+              ease: 'power4.inOut',
+            },
+            0,
+          )
+          .to(
+            pathEl,
+            {
+              attr: { d: flatPath },
+              duration: 0.85,
+              ease: 'power4.inOut',
+            },
+            0,
+          )
+          .fromTo(
+            linkElements,
+            { x: 64, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.055,
+              ease: 'power3.out',
+            },
+            0.22,
+          )
+      } else {
+        const tl = gsap.timeline()
+        tl.to(
+          backdrop,
+          {
+            opacity: 0,
+            pointerEvents: 'none',
+            duration: 0.45,
+            ease: 'power2.inOut',
+          },
+          0,
+        )
+          .to(
+            panel,
+            {
+              xPercent: 100,
+              x: 100,
+              duration: 0.75,
+              ease: 'power4.inOut',
+            },
+            0,
+          )
+          .to(
+            pathEl,
+            {
+              attr: { d: curvedPath },
+              duration: 0.75,
+              ease: 'power4.inOut',
+            },
+            0,
+          )
+      }
+    })
+  }, [isOpen])
+
+  // Move the circular indicator smoothly to the active or hovered link
+  useEffect(() => {
+    const indicator = indicatorRef.current
+    const ctx = ctxRef.current
+    if (!indicator || !ctx) return
+
+    const targetIndex = NAV_ITEMS.findIndex(
+      (item) => item.id === currentIndicatorId,
+    )
+    const targetItem = linkItemRefs.current[targetIndex]
+    if (!targetItem) return
+
+    const targetY =
+      targetItem.offsetTop +
+      targetItem.offsetHeight / 2 -
+      indicator.offsetHeight / 2
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    ctx.add(() => {
+      gsap.to(indicator, {
+        y: targetY,
+        duration: prefersReducedMotion ? 0 : 0.45,
+        ease: 'power3.out',
+        overwrite: 'auto',
+      })
+    })
+  }, [currentIndicatorId, isOpen])
+
+  const handleLinkClick = (item: NavItem) => {
+    setActiveId(item.id)
+    onOpenChange(false)
+  }
+
+  const initialCurvePath = `M100 0 L100 ${viewportHeight} Q-100 ${viewportHeight / 2} 100 0`
+
+  return (
+    <div ref={rootRef}>
+      {/* Top-left minimalist editorial signature */}
+      <header className="pointer-events-none fixed top-0 left-0 z-30 flex w-full items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
+        <Magnetic strength={0.22} className="pointer-events-auto">
+          <a
+            href="#home"
+            onClick={() => setActiveId('home')}
+            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[#111111] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+          >
+            <span
+              className="inline-block text-base leading-none transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:rotate-[360deg]"
+              aria-hidden="true"
+            >
+              ©
+            </span>
+            <span className="relative inline-grid h-5 overflow-hidden">
+              <span className="col-start-1 row-start-1 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                Luis Montes
+              </span>
+              <span
+                className="col-start-1 row-start-1 flex translate-y-full items-center text-[#555555] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0"
+                aria-hidden="true"
+              >
+                Code by Luis
+              </span>
+            </span>
+          </a>
+        </Magnetic>
+      </header>
+
+      {/* Top-right floating circular magnetic menu button */}
+      <div className="fixed top-5 right-5 z-40 sm:top-7 sm:right-8">
+        <Magnetic strength={0.4}>
+          <button
+            ref={toggleButtonRef}
+            type="button"
+            onClick={() => onOpenChange(!isOpen)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="site-navigation-drawer"
+            className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:h-16 sm:w-16 ${
+              isOpen
+                ? 'border-[#FF4D00] bg-[#FF4D00]'
+                : 'border-[#111111]/10 bg-[#111111] hover:border-[#FF4D00]'
+            }`}
+          >
+            {/* Hover fill sweep */}
+            <span
+              className={`pointer-events-none absolute inset-0 rounded-full bg-[#FF4D00] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                isOpen ? 'scale-100' : 'scale-0 group-hover:scale-100'
+              }`}
+              aria-hidden="true"
+            />
+
+            {/* Minimalist 2-line hamburger -> X */}
+            <span className="relative z-10 flex h-4 w-5 flex-col items-center justify-center">
+              <span
+                className={`block h-[1.5px] w-5 bg-[#F2F2EE] transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                  isOpen ? 'translate-y-[0.75px] rotate-45' : '-translate-y-1'
+                }`}
+              />
+              <span
+                className={`block h-[1.5px] w-5 bg-[#F2F2EE] transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                  isOpen ? '-translate-y-[0.75px] -rotate-45' : 'translate-y-1'
+                }`}
+              />
+            </span>
+          </button>
+        </Magnetic>
+      </div>
+
+      {/* Dimmed backdrop */}
+      <div
+        ref={backdropRef}
+        onClick={closeMenu}
+        aria-hidden="true"
+        className="fixed inset-0 z-30 bg-[#111111]/40 backdrop-blur-[2px]"
+      />
+
+      {/* Full-height right-side navigation panel with curved SVG left edge */}
+      <aside
+        ref={panelRef}
+        id="site-navigation-drawer"
+        role="dialog"
+        aria-modal={isOpen}
+        aria-hidden={!isOpen}
+        aria-label="Site navigation"
+        className="fixed top-0 right-0 z-30 flex h-[100svh] w-full flex-col justify-between bg-[#141416] px-8 pt-28 pb-10 text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)] sm:px-14 sm:pt-32 sm:pb-12"
+      >
+        {/* Animated liquid curve on left edge */}
+        <svg
+          className="pointer-events-none absolute top-0 -left-[99px] h-full w-[100px] fill-[#141416]"
+          viewBox={`0 0 100 ${viewportHeight}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path ref={curvePathRef} d={initialCurvePath} />
+        </svg>
+
+        {/* Top editorial index label */}
+        <div className="border-b border-[#F2F2EE]/12 pb-4">
+          <p className="font-mono text-[11px] tracking-[0.2em] text-[#F2F2EE]/45 uppercase">
+            Navigation — Index 01/05
+          </p>
+        </div>
+
+        {/* Main typographic navigation links */}
+        <nav aria-label="Primary" className="my-auto py-8">
+          <ul
+            ref={linkListRef}
+            onMouseLeave={() => setHoveredId(null)}
+            className="relative flex flex-col gap-3 sm:gap-4"
+          >
+            {/* Active / hover sliding circular indicator */}
+            <span
+              ref={indicatorRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 -left-5 h-2.5 w-2.5 rounded-full bg-[#FF4D00] will-change-transform sm:-left-6"
+            />
+
+            {NAV_ITEMS.map((item, idx) => {
+              const isCurrent = currentIndicatorId === item.id
+              return (
+                <li
+                  key={item.id}
+                  ref={(el) => {
+                    linkItemRefs.current[idx] = el
+                  }}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  className="will-change-transform"
+                >
+                  <Magnetic strength={0.18}>
+                    <a
+                      href={item.href}
+                      tabIndex={isOpen ? 0 : -1}
+                      onClick={() => handleLinkClick(item)}
+                      onFocus={() => setHoveredId(item.id)}
+                      onBlur={() => setHoveredId(null)}
+                      className={`group inline-flex items-baseline gap-4 py-1 text-[clamp(2rem,5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${
+                        isCurrent
+                          ? 'text-[#F2F2EE]'
+                          : 'text-[#F2F2EE]/60 hover:text-[#F2F2EE]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="font-mono text-xs font-normal tracking-[0.08em] text-[#F2F2EE]/35 transition-colors duration-300 group-hover:text-[#FF4D00]">
+                        {item.index}
+                      </span>
+                    </a>
+                  </Magnetic>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        {/* Bottom technical footer */}
+        <div className="flex items-center justify-between border-t border-[#F2F2EE]/12 pt-5 font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
+          <span>Luis Fernando Montes</span>
+          <span>Portfolio &apos;27</span>
+        </div>
+      </aside>
+    </div>
+  )
+}

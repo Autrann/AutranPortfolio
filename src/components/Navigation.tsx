@@ -406,7 +406,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         aria-modal={isOpen}
         aria-hidden={!isOpen}
         aria-label={t.nav.drawerLabel}
-        className="fixed top-0 right-0 z-30 h-[100svh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)]"
+        className="fixed top-0 right-0 z-30 h-[100dvh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)]"
       >
         {/* Animated liquid curve on left edge */}
         <svg
@@ -418,7 +418,10 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
           <path ref={curvePathRef} d={initialCurvePath} />
         </svg>
 
-        <div className="flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto px-6 pt-24 pb-8 sm:px-14 sm:pt-32 sm:pb-12">
+        <div
+          data-lenis-prevent
+          className="flex h-full w-full flex-col justify-between gap-8 overflow-x-hidden overflow-y-auto px-6 pt-[calc(5rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-14 sm:pt-32 sm:pb-12"
+        >
           {/* Top editorial label */}
           <div className="border-b border-[#F2F2EE]/12 pb-4">
             <p className="font-mono text-[11px] tracking-[0.2em] text-[#F2F2EE]/45 uppercase">

@@ -1,20 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
+import { Moon, Sun } from 'lucide-react'
+import { useLanguage } from '../context/LanguageContext'
+import { useTheme } from '../context/ThemeContext'
 import { Magnetic } from './Magnetic'
 
-interface NavItem {
-  id: string
-  index: string
-  label: string
+interface NavItemConfig {
+  id: 'home' | 'about' | 'work' | 'underTheHood' | 'contact'
   href: string
 }
 
-const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'home', index: '01', label: 'Home', href: '#home' },
-  { id: 'about', index: '02', label: 'About', href: '#about' },
-  { id: 'work', index: '03', label: 'Work', href: '#work' },
-  { id: 'under-the-hood', index: '04', label: 'Under the Hood', href: '#under-the-hood' },
-  { id: 'contact', index: '05', label: 'Contact', href: '#contact' },
+const NAV_ITEMS: readonly NavItemConfig[] = [
+  { id: 'home', href: '#home' },
+  { id: 'about', href: '#about' },
+  { id: 'work', href: '#work' },
+  { id: 'underTheHood', href: '#under-the-hood' },
+  { id: 'contact', href: '#contact' },
 ]
 
 interface NavigationProps {
@@ -23,6 +24,9 @@ interface NavigationProps {
 }
 
 export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
+  const { language, setLanguage, toggleLanguage, t } = useLanguage()
+  const { isDark, toggleTheme } = useTheme()
+
   const rootRef = useRef<HTMLDivElement | null>(null)
   const backdropRef = useRef<HTMLDivElement | null>(null)
   const panelRef = useRef<HTMLElement | null>(null)
@@ -34,8 +38,8 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
   const ctxRef = useRef<gsap.Context | null>(null)
   const hasMountedRef = useRef(false)
 
-  const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id)
-  const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<NavItemConfig['id']>(NAV_ITEMS[0].id)
+  const [hoveredId, setHoveredId] = useState<NavItemConfig['id'] | null>(null)
   const [viewportHeight, setViewportHeight] = useState(() =>
     typeof window !== 'undefined' ? window.innerHeight : 900,
   )
@@ -241,9 +245,9 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         overwrite: 'auto',
       })
     })
-  }, [currentIndicatorId, isOpen])
+  }, [currentIndicatorId, isOpen, language])
 
-  const handleLinkClick = (item: NavItem) => {
+  const handleLinkClick = (item: NavItemConfig) => {
     setActiveId(item.id)
     onOpenChange(false)
   }
@@ -253,12 +257,12 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
   return (
     <div ref={rootRef}>
       {/* Top-left minimalist editorial signature */}
-      <header className="pointer-events-none fixed top-0 left-0 z-30 flex w-full items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
+      <header className="pointer-events-none fixed top-0 left-0 z-30 flex w-full items-center justify-between px-5 py-6 sm:px-10 sm:py-8">
         <Magnetic strength={0.22} className="pointer-events-auto">
           <a
             href="#home"
             onClick={() => setActiveId('home')}
-            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[#111111] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
           >
             <span
               className="inline-block text-base leading-none transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:rotate-[360deg]"
@@ -268,33 +272,89 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
             </span>
             <span className="relative inline-grid h-5 overflow-hidden">
               <span className="col-start-1 row-start-1 flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                Luis Montes
+                {t.nav.signatureDefault}
               </span>
               <span
-                className="col-start-1 row-start-1 flex translate-y-full items-center text-[#555555] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0"
+                className="col-start-1 row-start-1 flex translate-y-full items-center text-[var(--text-secondary)] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0"
                 aria-hidden="true"
               >
-                Code by Luis
+                {t.nav.signatureHover}
               </span>
             </span>
           </a>
         </Magnetic>
       </header>
 
-      {/* Top-right floating circular magnetic menu button */}
-      <div className="fixed top-5 right-5 z-40 sm:top-7 sm:right-8">
+      {/* Top-right floating controls (desktop discreet toggles + circular magnetic menu button) */}
+      <div className="fixed top-5 right-5 z-40 flex items-center gap-4 sm:top-7 sm:right-8">
+        {/* Desktop-only discreet language & theme controls */}
+        <div
+          className={`hidden items-center gap-3 transition-opacity duration-300 md:flex ${
+            isOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+          }`}
+        >
+          <Magnetic strength={0.2}>
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              aria-label={t.nav.switchLanguage}
+              className="flex h-9 cursor-pointer items-center gap-1.5 px-2 font-mono text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase transition-colors duration-300 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+            >
+              <span
+                className={
+                  language === 'es'
+                    ? 'font-medium text-[var(--text-primary)]'
+                    : 'opacity-45'
+                }
+              >
+                ES
+              </span>
+              <span className="opacity-30" aria-hidden="true">
+                /
+              </span>
+              <span
+                className={
+                  language === 'en'
+                    ? 'font-medium text-[var(--text-primary)]'
+                    : 'opacity-45'
+                }
+              >
+                EN
+              </span>
+            </button>
+          </Magnetic>
+
+          <Magnetic strength={0.25}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t.nav.switchToLight : t.nav.switchToDark}
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)] transition-colors duration-300 hover:border-[#FF4D00] hover:text-[#FF4D00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+            >
+              {isDark ? (
+                <Sun className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              )}
+            </button>
+          </Magnetic>
+        </div>
+
+        {/* Floating circular magnetic menu trigger */}
         <Magnetic strength={0.4}>
           <button
             ref={toggleButtonRef}
             type="button"
             onClick={() => onOpenChange(!isOpen)}
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isOpen}
             aria-controls="site-navigation-drawer"
             className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:h-16 sm:w-16 ${
               isOpen
                 ? 'border-[#FF4D00] bg-[#FF4D00]'
-                : 'border-[#111111]/10 bg-[#111111] hover:border-[#FF4D00]'
+                : isDark
+                  ? 'border-[#F2F2EE]/15 bg-[#F2F2EE] hover:border-[#FF4D00]'
+                  : 'border-[#111111]/10 bg-[#111111] hover:border-[#FF4D00]'
             }`}
           >
             {/* Hover fill sweep */}
@@ -308,13 +368,21 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
             {/* Minimalist 2-line hamburger -> X */}
             <span className="relative z-10 flex h-4 w-5 flex-col items-center justify-center">
               <span
-                className={`block h-[1.5px] w-5 bg-[#F2F2EE] transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-                  isOpen ? 'translate-y-[0.75px] rotate-45' : '-translate-y-1'
+                className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                  isOpen
+                    ? 'translate-y-[0.75px] rotate-45 bg-[#F2F2EE]'
+                    : isDark
+                      ? '-translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
+                      : '-translate-y-1 bg-[#F2F2EE]'
                 }`}
               />
               <span
-                className={`block h-[1.5px] w-5 bg-[#F2F2EE] transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-                  isOpen ? '-translate-y-[0.75px] -rotate-45' : 'translate-y-1'
+                className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                  isOpen
+                    ? '-translate-y-[0.75px] -rotate-45 bg-[#F2F2EE]'
+                    : isDark
+                      ? 'translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
+                      : 'translate-y-1 bg-[#F2F2EE]'
                 }`}
               />
             </span>
@@ -327,7 +395,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         ref={backdropRef}
         onClick={closeMenu}
         aria-hidden="true"
-        className="fixed inset-0 z-30 bg-[#111111]/40 backdrop-blur-[2px]"
+        className="fixed inset-0 z-30 bg-[#0D0D0F]/50 backdrop-blur-[2px]"
       />
 
       {/* Full-height right-side navigation panel with curved SVG left edge */}
@@ -337,7 +405,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         role="dialog"
         aria-modal={isOpen}
         aria-hidden={!isOpen}
-        aria-label="Site navigation"
+        aria-label={t.nav.drawerLabel}
         className="fixed top-0 right-0 z-30 h-[100svh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)]"
       >
         {/* Animated liquid curve on left edge */}
@@ -351,15 +419,15 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         </svg>
 
         <div className="flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto px-6 pt-24 pb-8 sm:px-14 sm:pt-32 sm:pb-12">
-          {/* Top editorial index label */}
+          {/* Top editorial label */}
           <div className="border-b border-[#F2F2EE]/12 pb-4">
             <p className="font-mono text-[11px] tracking-[0.2em] text-[#F2F2EE]/45 uppercase">
-              Navigation — Index 01/05
+              {t.nav.drawerHeading}
             </p>
           </div>
 
           {/* Main typographic navigation links */}
-          <nav aria-label="Primary" className="my-auto py-8">
+          <nav aria-label={t.nav.primaryNavLabel} className="my-auto py-8">
             <ul
               ref={linkListRef}
               onMouseLeave={() => setHoveredId(null)}
@@ -390,16 +458,13 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
                         onClick={() => handleLinkClick(item)}
                         onFocus={() => setHoveredId(item.id)}
                         onBlur={() => setHoveredId(null)}
-                        className={`group inline-flex items-baseline gap-3 py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:gap-4 ${
+                        className={`group inline-flex items-baseline py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${
                           isCurrent
                             ? 'text-[#F2F2EE]'
                             : 'text-[#F2F2EE]/60 hover:text-[#F2F2EE]'
                         }`}
                       >
-                        <span>{item.label}</span>
-                        <span className="font-mono text-xs font-normal tracking-[0.08em] text-[#F2F2EE]/35 transition-colors duration-300 group-hover:text-[#FF4D00]">
-                          {item.index}
-                        </span>
+                        <span>{t.nav.links[item.id]}</span>
                       </a>
                     </Magnetic>
                   </li>
@@ -408,10 +473,70 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
             </ul>
           </nav>
 
-          {/* Bottom technical footer */}
-          <div className="flex items-center justify-between border-t border-[#F2F2EE]/12 pt-5 font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
-            <span>Luis Fernando Montes</span>
-            <span>Portfolio &apos;27</span>
+          {/* Bottom controls (visible on mobile inside drawer) + editorial footer */}
+          <div className="space-y-5 border-t border-[#F2F2EE]/12 pt-5">
+            <div className="flex items-center justify-between md:hidden">
+              {/* Mobile Language Switcher */}
+              <div
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase"
+                role="group"
+                aria-label="Language"
+              >
+                <button
+                  type="button"
+                  tabIndex={isOpen ? 0 : -1}
+                  onClick={() => setLanguage('es')}
+                  className={`cursor-pointer px-1.5 py-1 transition-colors ${
+                    language === 'es'
+                      ? 'text-[#F2F2EE]'
+                      : 'text-[#F2F2EE]/40 hover:text-[#F2F2EE]/75'
+                  }`}
+                >
+                  ES
+                </button>
+                <span className="text-[#F2F2EE]/25" aria-hidden="true">
+                  /
+                </span>
+                <button
+                  type="button"
+                  tabIndex={isOpen ? 0 : -1}
+                  onClick={() => setLanguage('en')}
+                  className={`cursor-pointer px-1.5 py-1 transition-colors ${
+                    language === 'en'
+                      ? 'text-[#F2F2EE]'
+                      : 'text-[#F2F2EE]/40 hover:text-[#F2F2EE]/75'
+                  }`}
+                >
+                  EN
+                </button>
+              </div>
+
+              {/* Mobile Theme Switcher */}
+              <button
+                type="button"
+                tabIndex={isOpen ? 0 : -1}
+                onClick={toggleTheme}
+                aria-label={isDark ? t.nav.switchToLight : t.nav.switchToDark}
+                className="inline-flex cursor-pointer items-center gap-2 font-mono text-xs tracking-[0.14em] text-[#F2F2EE]/75 uppercase transition-colors hover:text-[#FF4D00]"
+              >
+                {isDark ? (
+                  <>
+                    <Sun className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{t.nav.themeLight}</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{t.nav.themeDark}</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
+              <span>Luis Fernando Montes</span>
+              <span>Portfolio &apos;27</span>
+            </div>
           </div>
         </div>
       </aside>

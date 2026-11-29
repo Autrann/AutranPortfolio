@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '../context/LanguageContext'
+import { EDUCATION_DATA, TECH_STACK_DATA, localize } from '../data/portfolioData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -73,7 +74,7 @@ export function TechStack() {
 
         {/* Interactive editorial list (no generic cards) */}
         <div className="divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
-          {t.stack.categories.map((category, index) => (
+          {TECH_STACK_DATA.map((category, index) => (
             <div
               key={category.id}
               ref={(el) => {
@@ -84,19 +85,19 @@ export function TechStack() {
               {/* Category title */}
               <div className="md:col-span-5">
                 <h3 className="text-[clamp(1.35rem,2.4vw,2rem)] leading-tight font-medium tracking-tight text-[var(--text-primary)] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] md:group-hover:translate-x-3">
-                  {category.title}
+                  {localize(category.title, language)}
                 </h3>
               </div>
 
               {/* Technologies list */}
               <div className="md:col-span-7">
                 <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs leading-relaxed tracking-[0.03em] text-[var(--text-secondary)] transition-colors duration-300 sm:text-sm md:group-hover:text-[var(--text-primary)]">
-                  {category.items.map((tech, tIdx) => (
+                  {category.tools.map((tech, tIdx) => (
                     <li key={tech} className="inline-flex items-center gap-3">
                       <span className="transition-colors duration-300 md:group-hover:text-[var(--text-primary)]">
                         {tech}
                       </span>
-                      {tIdx < category.items.length - 1 && (
+                      {tIdx < category.tools.length - 1 && (
                         <span
                           className="text-[var(--accent)] opacity-45 transition-opacity duration-300 md:group-hover:opacity-100"
                           aria-hidden="true"
@@ -115,10 +116,10 @@ export function TechStack() {
         {/* Discreet education footer */}
         <div className="mt-10 flex flex-col gap-1.5 sm:mt-12 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <span className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
-            {t.stack.educationLabel}
+            {t.education.eyebrow}
           </span>
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] transition-colors duration-500 sm:text-right">
-            {t.stack.education}
+            {localize(EDUCATION_DATA.degree, language)} — {EDUCATION_DATA.institution}
           </p>
         </div>
       </div>

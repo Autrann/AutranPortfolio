@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '../context/LanguageContext'
+import { EXPERIENCE_DATA, localize } from '../data/portfolioData'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -79,7 +80,7 @@ export function ExperienceStack() {
 
         {/* Stacking architectural panels */}
         <div className="relative flex flex-col gap-8 sm:gap-10 lg:gap-12">
-          {t.experience.items.map((item, index) => {
+          {EXPERIENCE_DATA.map((item, index) => {
             const bgClass =
               LAYER_BACKGROUNDS[index % LAYER_BACKGROUNDS.length]
 
@@ -103,7 +104,9 @@ export function ExperienceStack() {
                   {/* Top metadata & role header */}
                   <div className="space-y-5">
                     <div className="flex flex-col gap-1.5 font-mono text-[11px] tracking-[0.14em] uppercase sm:flex-row sm:items-center sm:justify-between">
-                      <span className="text-[var(--accent)]">{item.period}</span>
+                      <span className="text-[var(--accent)]">
+                        {localize(item.period, language)}
+                      </span>
                       <span className="text-[var(--text-secondary)]">
                         {item.location}
                       </span>
@@ -111,7 +114,7 @@ export function ExperienceStack() {
 
                     <div className="space-y-1.5">
                       <h3 className="text-[clamp(1.5rem,3.3vw,2.85rem)] leading-[1.08] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500">
-                        {item.company}
+                        {localize(item.company, language)}
                       </h3>
                       <p className="text-base font-medium text-[var(--text-secondary)] transition-colors duration-500 sm:text-xl">
                         {item.role}
@@ -123,7 +126,7 @@ export function ExperienceStack() {
                   <div className="grid gap-8 border-t border-[var(--border-color)] pt-6 sm:pt-8 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-5">
                       <p className="text-base leading-relaxed text-[var(--text-primary)] transition-colors duration-500 sm:text-lg">
-                        {item.focus}
+                        {localize(item.focus, language)}
                       </p>
                     </div>
 
@@ -132,7 +135,7 @@ export function ExperienceStack() {
                         {t.experience.highlightsLabel}
                       </p>
                       <ul className="space-y-3.5">
-                        {item.highlights.map((highlight, hIdx) => (
+                        {item.highlights[language].map((highlight, hIdx) => (
                           <li
                             key={hIdx}
                             className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)] transition-colors duration-500 sm:text-[15px]"
@@ -148,14 +151,14 @@ export function ExperienceStack() {
                     </div>
                   </div>
 
-                  {/* Technical tags in JetBrains Mono */}
+                  {/* Technical tools in JetBrains Mono */}
                   <div className="flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-5">
-                    {item.tags.map((tag) => (
+                    {item.tools.map((tool) => (
                       <span
-                        key={tag}
+                        key={tool}
                         className="rounded-full border border-[var(--border-color)] px-3 py-1 font-mono text-[11px] tracking-[0.04em] text-[var(--text-secondary)] transition-colors duration-300"
                       >
-                        {tag}
+                        {tool}
                       </span>
                     ))}
                   </div>

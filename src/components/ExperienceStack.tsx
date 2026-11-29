@@ -22,11 +22,6 @@ export function ExperienceStack() {
     const section = sectionRef.current
     if (!section) return
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    if (prefersReducedMotion) return
-
     const wrappers = wrapperRefs.current.filter(
       (el): el is HTMLDivElement => el !== null,
     )
@@ -34,7 +29,32 @@ export function ExperienceStack() {
       (el): el is HTMLElement => el !== null,
     )
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    // Mobile: physical 3D deck tilt-back as the next panel rises over the previous one
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      cards.forEach((card, index) => {
+        const nextWrapper = wrappers[index + 1]
+        if (!nextWrapper) return
+
+        gsap.to(card, {
+          rotateX: -6,
+          scale: 0.9,
+          opacity: 0.5,
+          transformOrigin: 'center top',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextWrapper,
+            start: 'top 90%',
+            end: 'top 18%',
+            scrub: true,
+          },
+        })
+      })
+    })
+
+    // Desktop: clean scale + opacity depth (unchanged)
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       cards.forEach((card, index) => {
         const nextWrapper = wrappers[index + 1]
         if (!nextWrapper) return
@@ -52,9 +72,9 @@ export function ExperienceStack() {
           },
         })
       })
-    }, section)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [language])
 
   return (
@@ -90,7 +110,7 @@ export function ExperienceStack() {
                 ref={(el) => {
                   wrapperRefs.current[index] = el
                 }}
-                className="sticky top-14 md:top-16"
+                className="sticky top-14 [perspective:1000px] md:top-16"
                 style={{
                   zIndex: index + 1,
                 }}

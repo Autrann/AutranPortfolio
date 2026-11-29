@@ -22,16 +22,62 @@ export function TechStack() {
     )
     if (cols.length === 0) return
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
+    const mm = gsap.matchMedia()
 
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
-        gsap.set(cols, { opacity: 1, y: 0 })
-        return
-      }
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set(cols, { opacity: 1, y: 0, rotateX: 0 })
+    })
 
+    // Mobile: 3D staggered tilt entrance + alternating horizontal scroll drift
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      cols.forEach((col, idx) => {
+        gsap.fromTo(
+          col,
+          {
+            rotateX: 25,
+            y: 25,
+            opacity: 0,
+            transformOrigin: 'center bottom',
+          },
+          {
+            rotateX: 0,
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: col,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        )
+
+        const driftList = col.querySelector<HTMLElement>(
+          '[data-mobile-stack-drift]',
+        )
+        if (driftList) {
+          const direction = idx % 2 === 0 ? -1 : 1
+          gsap.fromTo(
+            driftList,
+            { x: direction * 10 },
+            {
+              x: direction * -10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: col,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            },
+          )
+        }
+      })
+    })
+
+    // Desktop: clean staggered entrance (unchanged)
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         cols,
         { opacity: 0, y: 20 },
@@ -48,9 +94,9 @@ export function TechStack() {
           },
         },
       )
-    }, section)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [language])
 
   return (
@@ -58,7 +104,7 @@ export function TechStack() {
       ref={sectionRef}
       id="under-the-hood"
       aria-labelledby="stack-heading"
-      className="w-full border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-20 lg:px-14 lg:py-24"
+      className="w-full overflow-x-hidden border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-20 lg:px-14 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Compact section header */}
@@ -79,7 +125,7 @@ export function TechStack() {
         {/* Compact 3-column editorial grid focused directly on the tools */}
         <div
           onMouseLeave={() => setHoveredKey(null)}
-          className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10"
+          className="grid grid-cols-1 gap-8 [perspective:1000px] md:grid-cols-3 lg:gap-10"
         >
           {TECH_STACK_DATA.map((category, index) => (
             <div
@@ -87,13 +133,16 @@ export function TechStack() {
               ref={(el) => {
                 colRefs.current[index] = el
               }}
-              className="flex flex-col gap-4 border-t border-[var(--border-color)] pt-5 transition-colors duration-500"
+              className="flex flex-col gap-4 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 will-change-transform"
             >
               <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500 sm:text-base">
                 {localize(category.title, language)}
               </h3>
 
-              <ul className="flex flex-wrap gap-2">
+              <ul
+                data-mobile-stack-drift
+                className="flex flex-wrap gap-2 will-change-transform"
+              >
                 {category.tools.map((tool) => {
                   const key = `${category.id}-${tool}`
                   const isActive = hoveredKey === key

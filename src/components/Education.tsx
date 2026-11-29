@@ -10,22 +10,74 @@ export function Education() {
   const { language, t } = useLanguage()
   const sectionRef = useRef<HTMLElement | null>(null)
   const contentRef = useRef<HTMLDivElement | null>(null)
+  const degreeBlockRef = useRef<HTMLDivElement | null>(null)
+  const recognitionRefs = useRef<Array<HTMLLIElement | null>>([])
 
   useEffect(() => {
     const section = sectionRef.current
     const content = contentRef.current
+    const degreeBlock = degreeBlockRef.current
     if (!section || !content) return
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
+    const recognitionItems = recognitionRefs.current.filter(
+      (el): el is HTMLLIElement => el !== null,
+    )
 
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
-        gsap.set(content, { opacity: 1, y: 0 })
-        return
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set(content, { opacity: 1, y: 0 })
+      if (degreeBlock) gsap.set(degreeBlock, { clipPath: 'inset(0% 0% 0% 0%)' })
+      gsap.set(recognitionItems, { opacity: 1, y: 0, rotateX: 0 })
+    })
+
+    // Mobile: cinematic clip-path reveal on degree block + staggered 3D entrance on recognitions
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      if (degreeBlock) {
+        gsap.fromTo(
+          degreeBlock,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: degreeBlock,
+              start: 'top 85%',
+              once: true,
+            },
+          },
+        )
       }
 
+      if (recognitionItems.length > 0) {
+        gsap.fromTo(
+          recognitionItems,
+          {
+            y: 24,
+            rotateX: 18,
+            opacity: 0,
+            transformOrigin: 'center bottom',
+          },
+          {
+            y: 0,
+            rotateX: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: recognitionItems[0],
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        )
+      }
+    })
+
+    // Desktop: clean unified entrance (unchanged)
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         content,
         { opacity: 0, y: 24 },
@@ -41,9 +93,9 @@ export function Education() {
           },
         },
       )
-    }, section)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [language])
 
   return (
@@ -58,7 +110,10 @@ export function Education() {
         className="mx-auto grid w-full max-w-6xl gap-12 lg:grid-cols-12 lg:gap-14"
       >
         {/* Left: Degree & Institution */}
-        <div className="flex flex-col justify-between gap-6 lg:col-span-6">
+        <div
+          ref={degreeBlockRef}
+          className="flex flex-col justify-between gap-6 will-change-[clip-path] lg:col-span-6"
+        >
           <div className="space-y-4">
             <p className="font-mono text-xs tracking-[0.18em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
               {t.education.eyebrow}
@@ -76,7 +131,9 @@ export function Education() {
               {EDUCATION_DATA.institution}
             </p>
             <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs tracking-[0.12em] text-[var(--text-secondary)] uppercase">
-              <span className="text-[var(--accent)]">{EDUCATION_DATA.period}</span>
+              <span className="text-[var(--accent)]">
+                {EDUCATION_DATA.period}
+              </span>
               <span className="opacity-35" aria-hidden="true">
                 ·
               </span>
@@ -86,16 +143,19 @@ export function Education() {
         </div>
 
         {/* Right: Recognitions & Certifications */}
-        <div className="flex flex-col gap-5 lg:col-span-6">
+        <div className="flex flex-col gap-5 [perspective:1000px] lg:col-span-6">
           <p className="font-mono text-xs tracking-[0.18em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
             {t.education.recognitionsLabel}
           </p>
 
           <ul className="divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
-            {EDUCATION_DATA.recognitions.map((item) => (
+            {EDUCATION_DATA.recognitions.map((item, idx) => (
               <li
                 key={item.id}
-                className="group flex flex-col gap-1 py-4 transition-transform duration-300 ease-out sm:py-5 md:hover:translate-x-1.5"
+                ref={(el) => {
+                  recognitionRefs.current[idx] = el
+                }}
+                className="group flex flex-col gap-1 py-4 transition-transform duration-300 ease-out will-change-transform sm:py-5 md:hover:translate-x-1.5"
               >
                 <span className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] text-[var(--text-secondary)] uppercase">
                   <span

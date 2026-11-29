@@ -22,9 +22,10 @@ export function Magnetic({
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches
     const isFinePointer = window.matchMedia('(pointer: fine)').matches
 
-    if (prefersReducedMotion || !isFinePointer) return
+    if (prefersReducedMotion || isCoarsePointer || !isFinePointer) return
 
     let cleanupListeners: (() => void) | undefined
 

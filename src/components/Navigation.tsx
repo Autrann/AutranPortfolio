@@ -338,7 +338,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         aria-modal={isOpen}
         aria-hidden={!isOpen}
         aria-label="Site navigation"
-        className="fixed top-0 right-0 z-30 flex h-[100svh] w-full flex-col justify-between bg-[#141416] px-8 pt-28 pb-10 text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)] sm:px-14 sm:pt-32 sm:pb-12"
+        className="fixed top-0 right-0 z-30 h-[100svh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)]"
       >
         {/* Animated liquid curve on left edge */}
         <svg
@@ -350,67 +350,69 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
           <path ref={curvePathRef} d={initialCurvePath} />
         </svg>
 
-        {/* Top editorial index label */}
-        <div className="border-b border-[#F2F2EE]/12 pb-4">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-[#F2F2EE]/45 uppercase">
-            Navigation — Index 01/05
-          </p>
-        </div>
+        <div className="flex h-full w-full flex-col justify-between overflow-x-hidden overflow-y-auto px-6 pt-24 pb-8 sm:px-14 sm:pt-32 sm:pb-12">
+          {/* Top editorial index label */}
+          <div className="border-b border-[#F2F2EE]/12 pb-4">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-[#F2F2EE]/45 uppercase">
+              Navigation — Index 01/05
+            </p>
+          </div>
 
-        {/* Main typographic navigation links */}
-        <nav aria-label="Primary" className="my-auto py-8">
-          <ul
-            ref={linkListRef}
-            onMouseLeave={() => setHoveredId(null)}
-            className="relative flex flex-col gap-3 sm:gap-4"
-          >
-            {/* Active / hover sliding circular indicator */}
-            <span
-              ref={indicatorRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 -left-5 h-2.5 w-2.5 rounded-full bg-[#FF4D00] will-change-transform sm:-left-6"
-            />
+          {/* Main typographic navigation links */}
+          <nav aria-label="Primary" className="my-auto py-8">
+            <ul
+              ref={linkListRef}
+              onMouseLeave={() => setHoveredId(null)}
+              className="relative flex flex-col gap-3 pl-5 sm:gap-4 sm:pl-6"
+            >
+              {/* Active / hover sliding circular indicator */}
+              <span
+                ref={indicatorRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 rounded-full bg-[#FF4D00] will-change-transform"
+              />
 
-            {NAV_ITEMS.map((item, idx) => {
-              const isCurrent = currentIndicatorId === item.id
-              return (
-                <li
-                  key={item.id}
-                  ref={(el) => {
-                    linkItemRefs.current[idx] = el
-                  }}
-                  onMouseEnter={() => setHoveredId(item.id)}
-                  className="will-change-transform"
-                >
-                  <Magnetic strength={0.18}>
-                    <a
-                      href={item.href}
-                      tabIndex={isOpen ? 0 : -1}
-                      onClick={() => handleLinkClick(item)}
-                      onFocus={() => setHoveredId(item.id)}
-                      onBlur={() => setHoveredId(null)}
-                      className={`group inline-flex items-baseline gap-4 py-1 text-[clamp(2rem,5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${
-                        isCurrent
-                          ? 'text-[#F2F2EE]'
-                          : 'text-[#F2F2EE]/60 hover:text-[#F2F2EE]'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <span className="font-mono text-xs font-normal tracking-[0.08em] text-[#F2F2EE]/35 transition-colors duration-300 group-hover:text-[#FF4D00]">
-                        {item.index}
-                      </span>
-                    </a>
-                  </Magnetic>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
+              {NAV_ITEMS.map((item, idx) => {
+                const isCurrent = currentIndicatorId === item.id
+                return (
+                  <li
+                    key={item.id}
+                    ref={(el) => {
+                      linkItemRefs.current[idx] = el
+                    }}
+                    onMouseEnter={() => setHoveredId(item.id)}
+                    className="max-w-full will-change-transform"
+                  >
+                    <Magnetic strength={0.18}>
+                      <a
+                        href={item.href}
+                        tabIndex={isOpen ? 0 : -1}
+                        onClick={() => handleLinkClick(item)}
+                        onFocus={() => setHoveredId(item.id)}
+                        onBlur={() => setHoveredId(null)}
+                        className={`group inline-flex items-baseline gap-3 py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:gap-4 ${
+                          isCurrent
+                            ? 'text-[#F2F2EE]'
+                            : 'text-[#F2F2EE]/60 hover:text-[#F2F2EE]'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className="font-mono text-xs font-normal tracking-[0.08em] text-[#F2F2EE]/35 transition-colors duration-300 group-hover:text-[#FF4D00]">
+                          {item.index}
+                        </span>
+                      </a>
+                    </Magnetic>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
 
-        {/* Bottom technical footer */}
-        <div className="flex items-center justify-between border-t border-[#F2F2EE]/12 pt-5 font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
-          <span>Luis Fernando Montes</span>
-          <span>Portfolio &apos;27</span>
+          {/* Bottom technical footer */}
+          <div className="flex items-center justify-between border-t border-[#F2F2EE]/12 pt-5 font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
+            <span>Luis Fernando Montes</span>
+            <span>Portfolio &apos;27</span>
+          </div>
         </div>
       </aside>
     </div>

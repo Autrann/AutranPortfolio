@@ -1,40 +1,59 @@
 import { useCallback, useState } from 'react'
+import { AboutIntro } from './components/AboutIntro'
+import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
 import { Navigation } from './components/Navigation'
 import { Preloader } from './components/Preloader'
-import { useLanguage } from './context/LanguageContext'
+import { TechStack } from './components/TechStack'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
 export default function App() {
-  const { t } = useLanguage()
   const [isPreloading, setIsPreloading] = useState(true)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
-  useSmoothScroll({ locked: isPreloading || isMenuOpen })
+  const lenisRef = useSmoothScroll({ locked: isPreloading || isMenuOpen })
 
   const handlePreloaderComplete = useCallback(() => {
     setIsPreloading(false)
   }, [])
 
+  const handleNavigate = useCallback(
+    (href: string) => {
+      if (!href.startsWith('#')) return
+      const target = document.querySelector<HTMLElement>(href)
+      if (!target) return
+
+      window.requestAnimationFrame(() => {
+        const lenis = lenisRef.current
+        if (lenis) {
+          lenis.start()
+          lenis.scrollTo(target, {
+            duration: 1.3,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          })
+        } else {
+          target.scrollIntoView({ behavior: 'auto' })
+        }
+      })
+    },
+    [lenisRef],
+  )
+
   return (
     <>
       {isPreloading && <Preloader onComplete={handlePreloaderComplete} />}
 
-      <Navigation isOpen={isMenuOpen} onOpenChange={setIsMenuOpen} />
+      <Navigation
+        isOpen={isMenuOpen}
+        onOpenChange={setIsMenuOpen}
+        onNavigate={handleNavigate}
+      />
 
       <main className="w-full bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500">
         <Hero ready={!isPreloading} />
-
-        {/* Placeholder section to verify scroll transition & Hero exit */}
-        <section
-          id="about"
-          aria-label={t.placeholder.nextSection}
-          className="flex min-h-[100svh] w-full items-center justify-center border-t border-[var(--border-color)] bg-[var(--bg-secondary)] px-6 text-[var(--text-secondary)] transition-colors duration-500"
-        >
-          <p className="font-mono text-xs tracking-[0.2em] uppercase">
-            {t.placeholder.nextSection}
-          </p>
-        </section>
+        <AboutIntro />
+        <ExperienceStack />
+        <TechStack />
       </main>
     </>
   )

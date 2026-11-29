@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { MouseEvent as ReactMouseEvent } from 'react'
 import gsap from 'gsap'
 import { Moon, Sun } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
@@ -21,9 +22,14 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
 interface NavigationProps {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
+  onNavigate?: (href: string) => void
 }
 
-export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
+export function Navigation({
+  isOpen,
+  onOpenChange,
+  onNavigate,
+}: NavigationProps) {
   const { language, setLanguage, toggleLanguage, t } = useLanguage()
   const { isDark, toggleTheme } = useTheme()
 
@@ -247,9 +253,21 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
     })
   }, [currentIndicatorId, isOpen, language])
 
-  const handleLinkClick = (item: NavItemConfig) => {
+  const handleLinkClick = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    item: NavItemConfig,
+  ) => {
+    event.preventDefault()
     setActiveId(item.id)
     onOpenChange(false)
+    onNavigate?.(item.href)
+  }
+
+  const handleHomeClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault()
+    setActiveId('home')
+    if (isOpen) onOpenChange(false)
+    onNavigate?.('#home')
   }
 
   const initialCurvePath = `M100 0 L100 ${viewportHeight} Q-100 ${viewportHeight / 2} 100 0`
@@ -261,7 +279,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
         <Magnetic strength={0.22} className="pointer-events-auto">
           <a
             href="#home"
-            onClick={() => setActiveId('home')}
+            onClick={handleHomeClick}
             className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
           >
             <span
@@ -458,7 +476,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
                       <a
                         href={item.href}
                         tabIndex={isOpen ? 0 : -1}
-                        onClick={() => handleLinkClick(item)}
+                        onClick={(event) => handleLinkClick(event, item)}
                         onFocus={() => setHoveredId(item.id)}
                         onBlur={() => setHoveredId(null)}
                         className={`group inline-flex items-baseline py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${

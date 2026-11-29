@@ -15,109 +15,137 @@ interface ProjectsShowcaseProps {
 function ProjectPreviewVisual({
   project,
   language,
+  enableParallax = false,
 }: {
   project: ProjectEntry
   language: 'es' | 'en'
+  enableParallax?: boolean
 }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  const showImage = Boolean(project.previewImage) && !imgFailed
+
   return (
     <div
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden p-5 text-[#F2F2EE]"
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden text-[#F2F2EE]"
       style={{ backgroundColor: project.previewSurface }}
     >
-      {/* Subtle architectural grid lines */}
+      {/* Parallax inner media / editorial motif layer */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #F2F2EE 1px, transparent 1px), linear-gradient(to bottom, #F2F2EE 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#F2F2EE]/55 uppercase">
-        <span>{localize(project.previewMeta, language)}</span>
-        <span>{project.year}</span>
-      </div>
-
-      {/* Minimalist project-specific visual motif */}
-      <div className="relative z-10 my-auto flex items-center justify-center py-2">
-        {project.demoType === 'workflow' && (
-          <div className="flex w-full items-center justify-between gap-2 px-1">
-            {['Auth', 'Form', 'SQL', 'PDF'].map((node, i) => (
-              <div key={node} className="flex flex-1 items-center gap-2">
-                <span className="flex h-9 w-full items-center justify-center rounded-md border border-[#F2F2EE]/18 bg-[#F2F2EE]/5 font-mono text-[10px] tracking-[0.08em] text-[#F2F2EE]/85 uppercase">
-                  {node}
-                </span>
-                {i < 3 && (
-                  <span className="h-px w-3 shrink-0 bg-[#FF4D00]/70" />
-                )}
-              </div>
-            ))}
-          </div>
+        data-mobile-project-parallax={enableParallax ? 'true' : undefined}
+        className="relative flex h-full w-full flex-col justify-between p-5 will-change-transform"
+      >
+        {showImage ? (
+          <>
+            <img
+              src={project.previewImage}
+              alt={localize(project.title, language)}
+              onError={() => setImgFailed(true)}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0D0F]/80 via-[#0D0D0F]/20 to-[#0D0D0F]/45"
+              aria-hidden="true"
+            />
+          </>
+        ) : (
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #F2F2EE 1px, transparent 1px), linear-gradient(to bottom, #F2F2EE 1px, transparent 1px)',
+              backgroundSize: '36px 36px',
+            }}
+            aria-hidden="true"
+          />
         )}
 
-        {project.demoType === 'figma' && (
-          <div className="flex items-center gap-3">
-            <div className="flex h-24 w-14 flex-col justify-between rounded-xl border border-[#F2F2EE]/22 bg-[#0D0D0F]/70 p-2">
-              <div className="mx-auto h-1 w-5 rounded-full bg-[#F2F2EE]/25" />
-              <div className="space-y-1.5">
-                <div className="h-2.5 w-full rounded-sm bg-[#FF4D00]/80" />
-                <div className="h-1.5 w-3/4 rounded-sm bg-[#F2F2EE]/25" />
-                <div className="h-1.5 w-1/2 rounded-sm bg-[#F2F2EE]/15" />
-              </div>
-            </div>
-            <div className="space-y-1.5 font-mono text-[10px] text-[#F2F2EE]/70">
-              <p className="text-[#F2F2EE]">Flutter · Dart</p>
-              <p className="text-[#F2F2EE]/50">Live Figma Embed</p>
-            </div>
-          </div>
-        )}
+        <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#F2F2EE]/75 uppercase">
+          <span>{localize(project.previewMeta, language)}</span>
+          <span>{project.year}</span>
+        </div>
 
-        {project.demoType === 'gallery' && (
-          <div className="flex items-end gap-2.5">
-            {[0.82, 1, 0.88].map((heightRatio, idx) => (
-              <div
-                key={idx}
-                className="flex w-12 flex-col justify-between rounded-lg border border-[#F2F2EE]/20 bg-[#0D0D0F]/70 p-1.5"
-                style={{ height: `${Math.round(88 * heightRatio)}px` }}
-              >
-                <div className="h-1 w-4 rounded-full bg-[#F2F2EE]/25" />
-                <div className="space-y-1">
-                  <div
-                    className={`h-1.5 w-full rounded-sm ${
-                      idx === 1 ? 'bg-[#FF4D00]/85' : 'bg-[#F2F2EE]/20'
-                    }`}
-                  />
-                  <div className="h-1 w-2/3 rounded-sm bg-[#F2F2EE]/15" />
+        {/* Minimalist project-specific visual motif (fallback when screenshot not yet added) */}
+        {!showImage && (
+          <div className="relative z-10 my-auto flex items-center justify-center py-2">
+            {project.demoType === 'workflow' && (
+              <div className="flex w-full items-center justify-between gap-2 px-1">
+                {['Auth', 'Form', 'SQL', 'PDF'].map((node, i) => (
+                  <div key={node} className="flex flex-1 items-center gap-2">
+                    <span className="flex h-9 w-full items-center justify-center rounded-md border border-[#F2F2EE]/18 bg-[#F2F2EE]/5 font-mono text-[10px] tracking-[0.08em] text-[#F2F2EE]/85 uppercase">
+                      {node}
+                    </span>
+                    {i < 3 && (
+                      <span className="h-px w-3 shrink-0 bg-[#FF4D00]/70" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {project.demoType === 'figma' && (
+              <div className="flex items-center gap-3">
+                <div className="flex h-24 w-14 flex-col justify-between rounded-xl border border-[#F2F2EE]/22 bg-[#0D0D0F]/70 p-2">
+                  <div className="mx-auto h-1 w-5 rounded-full bg-[#F2F2EE]/25" />
+                  <div className="space-y-1.5">
+                    <div className="h-2.5 w-full rounded-sm bg-[#FF4D00]/80" />
+                    <div className="h-1.5 w-3/4 rounded-sm bg-[#F2F2EE]/25" />
+                    <div className="h-1.5 w-1/2 rounded-sm bg-[#F2F2EE]/15" />
+                  </div>
+                </div>
+                <div className="space-y-1.5 font-mono text-[10px] text-[#F2F2EE]/70">
+                  <p className="text-[#F2F2EE]">Flutter · Dart</p>
+                  <p className="text-[#F2F2EE]/50">Live Figma Embed</p>
                 </div>
               </div>
-            ))}
+            )}
+
+            {project.demoType === 'gallery' && (
+              <div className="flex items-end gap-2.5">
+                {[0.82, 1, 0.88].map((heightRatio, idx) => (
+                  <div
+                    key={idx}
+                    className="flex w-12 flex-col justify-between rounded-lg border border-[#F2F2EE]/20 bg-[#0D0D0F]/70 p-1.5"
+                    style={{ height: `${Math.round(88 * heightRatio)}px` }}
+                  >
+                    <div className="h-1 w-4 rounded-full bg-[#F2F2EE]/25" />
+                    <div className="space-y-1">
+                      <div
+                        className={`h-1.5 w-full rounded-sm ${
+                          idx === 1 ? 'bg-[#FF4D00]/85' : 'bg-[#F2F2EE]/20'
+                        }`}
+                      />
+                      <div className="h-1 w-2/3 rounded-sm bg-[#F2F2EE]/15" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {project.demoType === 'meta' && (
+              <div className="flex items-center gap-4">
+                <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-[#F2F2EE]/20">
+                  <div className="h-10 w-10 rotate-45 border border-[#FF4D00]/75" />
+                </div>
+                <div className="space-y-1 font-mono text-[10px] text-[#F2F2EE]/70">
+                  <p className="text-[#F2F2EE]">GSAP + Three.js</p>
+                  <p className="text-[#F2F2EE]/50">Lenis · 60 FPS</p>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
-        {project.demoType === 'meta' && (
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-[#F2F2EE]/20">
-              <div className="h-10 w-10 rotate-45 border border-[#FF4D00]/75" />
-            </div>
-            <div className="space-y-1 font-mono text-[10px] text-[#F2F2EE]/70">
-              <p className="text-[#F2F2EE]">GSAP + Three.js</p>
-              <p className="text-[#F2F2EE]/50">Lenis · 60 FPS</p>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="relative z-10 flex flex-wrap gap-1.5">
-        {project.tools.slice(0, 3).map((tool) => (
-          <span
-            key={tool}
-            className="rounded-full border border-[#F2F2EE]/15 px-2 py-0.5 font-mono text-[10px] text-[#F2F2EE]/70"
-          >
-            {tool}
-          </span>
-        ))}
+        <div className="relative z-10 flex flex-wrap gap-1.5">
+          {project.tools.slice(0, 3).map((tool) => (
+            <span
+              key={tool}
+              className="rounded-full border border-[#F2F2EE]/20 bg-[#0D0D0F]/35 px-2 py-0.5 font-mono text-[10px] text-[#F2F2EE]/80 backdrop-blur-[2px]"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -146,7 +174,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
     return () => query.removeEventListener('change', update)
   }, [])
 
-  // GSAP ScrollTrigger entrance for rows
+  // Responsive GSAP ScrollTrigger choreography (3D scrub + parallax on mobile, clean reveal on desktop)
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -156,16 +184,60 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
     )
     if (rows.length === 0) return
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
+    const mm = gsap.matchMedia()
 
-    const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
-        gsap.set(rows, { opacity: 1, y: 0 })
-        return
-      }
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      const mobileCards = Array.from(
+        section.querySelectorAll<HTMLElement>('[data-mobile-project-card]'),
+      )
 
+      mobileCards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          {
+            rotateX: 14,
+            scale: 0.92,
+            y: 40,
+            transformOrigin: 'center bottom',
+          },
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 96%',
+              end: 'center center',
+              scrub: 0.8,
+            },
+          },
+        )
+
+        const parallaxInner = card.querySelector<HTMLElement>(
+          '[data-mobile-project-parallax]',
+        )
+        if (parallaxInner) {
+          gsap.fromTo(
+            parallaxInner,
+            { yPercent: -8, scale: 1.14 },
+            {
+              yPercent: 8,
+              scale: 1.14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            },
+          )
+        }
+      })
+    })
+
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         rows,
         { opacity: 0, y: 28 },
@@ -182,12 +254,12 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
           },
         },
       )
-    }, section)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [language])
 
-  // Floating preview window + circular badge tracking cursor via gsap.quickTo
+  // Floating preview window + circular badge tracking cursor via gsap.quickTo (desktop only)
   useEffect(() => {
     if (!isPointerFine) return
 
@@ -317,13 +389,22 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onFocus={() => setHoveredIndex(index)}
                 onBlur={() => setHoveredIndex(null)}
-                className={`group flex w-full cursor-pointer flex-col gap-4 py-7 text-left transition-all duration-300 active:scale-[0.995] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-11 ${
+                className={`group flex w-full cursor-pointer flex-col gap-4 py-8 text-left transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-11 lg:active:scale-100 ${
                   isRowDimmed ? 'opacity-40' : 'opacity-100'
                 }`}
               >
-                {/* Mobile / tablet compact visual preview banner */}
-                <div className="h-36 w-full overflow-hidden rounded-xl border border-[var(--border-color)] lg:hidden">
-                  <ProjectPreviewVisual project={project} language={language} />
+                {/* Mobile / tablet 3D perspective preview card with inner parallax */}
+                <div className="w-full [perspective:1000px] lg:hidden">
+                  <div
+                    data-mobile-project-card
+                    className="h-52 w-full overflow-hidden rounded-2xl border border-[var(--border-color)] will-change-transform sm:h-60"
+                  >
+                    <ProjectPreviewVisual
+                      project={project}
+                      language={language}
+                      enableParallax
+                    />
+                  </div>
                 </div>
 
                 {/* Project title & role */}

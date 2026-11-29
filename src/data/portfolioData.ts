@@ -68,6 +68,8 @@ export interface ProjectEntry {
   figmaUrl?: string
   /** Rutas de capturas dentro de public/ (ej. '/projects/gofitSS1.jpg') */
   images?: readonly string[]
+  /** Imagen principal de preview (usada en mobile y fallback visual si no existe aún) */
+  previewImage?: string
   /** Pasos interactivos para demos tipo 'workflow' */
   workflowSteps?: readonly WorkflowStep[]
   /** Tono de superficie mate para la vista previa flotante */
@@ -303,6 +305,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     demoType: 'workflow',
     liveUrl:
       'https://servicios.ing.uaslp.mx/gtm/projects/constancias/views/login.php',
+    previewImage: '/projects/uaslpPreview.jpg',
     previewSurface: '#17191E',
     previewMeta: {
       es: 'Producción · Facultad de Ingeniería',
@@ -414,6 +417,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     demoType: 'figma',
     figmaUrl:
       'https://www.figma.com/proto/yiUZuEBQ16H5hMqLWgCjdx/PennyPal?node-id=4-19&t=I99KydMoaX4if3Ex-1&starting-point-node-id=4%3A19',
+    previewImage: '/projects/pennypalPreview.jpg',
     previewSurface: '#181D1A',
     previewMeta: {
       es: 'Prototipo Interactivo · Figma',
@@ -451,6 +455,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
       '/projects/gofitSS2.jpg',
       '/projects/gofitSS3.jpg',
     ],
+    previewImage: '/projects/gofitSS1.jpg',
     previewSurface: '#1D1A18',
     previewMeta: {
       es: 'Galería Móvil · React Native',
@@ -482,6 +487,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
     tools: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Lenis'],
     demoType: 'meta',
+    previewImage: '/projects/portfolioPreview.jpg',
     previewSurface: '#141416',
     previewMeta: {
       es: 'Arquitectura · 60 FPS WebGL + GSAP',

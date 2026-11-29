@@ -4,34 +4,66 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #F2F2EE;
-  --color-ink: #111111;
-  --color-muted: #555555;
-  --color-accent: #FF4D00;
+  --color-canvas: var(--bg-primary);
+  --color-surface: var(--bg-secondary);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-line: var(--border-color);
+  --color-accent: var(--accent);
   --color-panel: #141416;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg-primary: #F2F2EE;
+  --bg-secondary: #E7E7E1;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --border-color: rgba(17, 17, 17, 0.12);
+  --accent: #FF4D00;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #0D0D0F;
+  --bg-secondary: #141416;
+  --text-primary: #F2F2EE;
+  --text-secondary: #A1A1AA;
+  --border-color: rgba(242, 242, 238, 0.12);
+  --accent: #FF4D00;
 }
 
 @layer base {
   html {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 500ms ease, color 500ms ease;
   }
 
   body {
     margin: 0;
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: clip;
+    transition: background-color 500ms ease, color 500ms ease;
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-canvas);
+    background-color: var(--accent);
+    color: #F2F2EE;
   }
 }
 

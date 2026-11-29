@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '../context/LanguageContext'
 import { HeroCanvas } from './HeroCanvas'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -20,6 +21,8 @@ function formatSlpTime(date: Date): string {
 }
 
 export function Hero({ ready }: HeroProps) {
+  const { t } = useLanguage()
+
   const sectionRef = useRef<HTMLElement | null>(null)
   const titleLineRefs = useRef<Array<HTMLSpanElement | null>>([])
   const metaRef = useRef<HTMLDivElement | null>(null)
@@ -146,8 +149,8 @@ export function Hero({ ready }: HeroProps) {
     <section
       ref={sectionRef}
       id="home"
-      aria-label="Introduction"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#F2F2EE] text-[#111111]"
+      aria-label={t.hero.sectionLabel}
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500"
     >
       {/* Interactive Three.js sculpture layer */}
       <HeroCanvas />
@@ -157,30 +160,31 @@ export function Hero({ ready }: HeroProps) {
         {/* Top metadata bar */}
         <div
           ref={metaRef}
-          className="flex flex-col gap-2 border-t border-[#111111]/12 pt-4 font-mono text-[11px] tracking-[0.14em] text-[#555555] uppercase sm:flex-row sm:items-center sm:justify-between"
+          className="flex flex-col gap-2 border-t border-[var(--border-color)] pt-4 font-mono text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase transition-colors duration-500 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#FF4D00] opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FF4D00]" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             </span>
             <span>
-              San Luis Potosí, MX{' '}
-              <span className="hidden sm:inline">— Available for projects</span>
+              {t.hero.location}{' '}
+              <span className="hidden sm:inline">— {t.hero.availability}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4 text-[#555555]">
+          <div className="flex items-center gap-4 text-[var(--text-secondary)]">
             <span className="hidden md:inline">22.1565° N, 100.9855° W</span>
-            <span className="tabular-nums text-[#111111]">
-              {localTime} <span className="text-[#555555]">CST</span>
+            <span className="tabular-nums text-[var(--text-primary)] transition-colors duration-500">
+              {localTime}{' '}
+              <span className="text-[var(--text-secondary)]">CST</span>
             </span>
           </div>
         </div>
 
         {/* Center massive kinetic title */}
         <div className="my-auto flex flex-col items-center justify-center py-8 text-center sm:py-12">
-          <h1 className="flex flex-col items-center text-[clamp(3.2rem,11vw,10rem)] leading-[0.88] font-semibold tracking-tighter text-[#111111] uppercase select-none">
+          <h1 className="flex flex-col items-center text-[clamp(3.2rem,11vw,10rem)] leading-[0.88] font-semibold tracking-tighter text-[var(--text-primary)] uppercase transition-colors duration-500 select-none">
             <span className="block overflow-hidden pb-[0.06em]">
               <span
                 ref={(el) => {
@@ -208,25 +212,25 @@ export function Hero({ ready }: HeroProps) {
         <div className="relative flex flex-col gap-6">
           <div
             ref={bottomRef}
-            className="flex flex-col gap-5 border-t border-[#111111]/12 pt-5 md:flex-row md:items-end md:justify-between md:gap-8 md:pt-6"
+            className="flex flex-col gap-5 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 md:flex-row md:items-end md:justify-between md:gap-8 md:pt-6"
           >
-            {/* Block 01 */}
+            {/* Software Engineering */}
             <div className="max-w-xs space-y-1.5">
-              <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#111111] uppercase">
-                <span className="text-[#FF4D00]">01</span> / Software Engineering
+              <p className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500">
+                {t.hero.disciplines.software.title}
               </p>
-              <p className="text-sm leading-relaxed text-[#555555]">
-                Fullstack systems, mobile apps &amp; scalable APIs
+              <p className="text-sm font-normal leading-relaxed text-[var(--text-secondary)] transition-colors duration-500">
+                {t.hero.disciplines.software.description}
               </p>
             </div>
 
-            {/* Block 02 */}
-            <div className="max-w-xs space-y-1.5 border-t border-[#111111]/12 pt-5 md:border-t-0 md:pt-0 md:text-right">
-              <p className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#111111] uppercase">
-                <span className="text-[#FF4D00]">02</span> / Data &amp; Operations
+            {/* Data & Operations */}
+            <div className="max-w-xs space-y-1.5 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 md:border-t-0 md:pt-0 md:text-right">
+              <p className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500">
+                {t.hero.disciplines.data.title}
               </p>
-              <p className="text-sm leading-relaxed text-[#555555]">
-                Analytics pipelines, automation &amp; predictive models
+              <p className="text-sm font-normal leading-relaxed text-[var(--text-secondary)] transition-colors duration-500">
+                {t.hero.disciplines.data.description}
               </p>
             </div>
           </div>
@@ -237,11 +241,11 @@ export function Hero({ ready }: HeroProps) {
             className="flex flex-col items-center gap-2 pt-1 md:pointer-events-none md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2"
             aria-hidden="true"
           >
-            <span className="font-mono text-[10px] tracking-[0.22em] text-[#555555] uppercase">
-              ( Scroll )
+            <span className="font-mono text-[10px] tracking-[0.22em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
+              ( {t.hero.scrollCue} )
             </span>
-            <span className="relative block h-7 w-px overflow-hidden bg-[#111111]/15">
-              <span className="hero-scroll-runner absolute top-0 left-0 h-1/2 w-full bg-[#FF4D00]" />
+            <span className="relative block h-7 w-px overflow-hidden bg-[var(--border-color)]">
+              <span className="hero-scroll-runner absolute top-0 left-0 h-1/2 w-full bg-[var(--accent)]" />
             </span>
           </div>
         </div>

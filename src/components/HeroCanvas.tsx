@@ -1,17 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Environment, Float, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
+import { useTheme } from '../context/ThemeContext'
 
 interface SculptureProps {
   isMobile: boolean
+  isDark: boolean
   prefersReducedMotion: boolean
 }
 
-function Sculpture({ isMobile, prefersReducedMotion }: SculptureProps) {
+const LIGHT_CORE_COLOR = new THREE.Color('#DCDCD6')
+const DARK_CORE_COLOR = new THREE.Color('#1D1D22')
+const LIGHT_WIRE_COLOR = new THREE.Color('#111111')
+const DARK_WIRE_COLOR = new THREE.Color('#F2F2EE')
+
+function Sculpture({ isMobile, isDark, prefersReducedMotion }: SculptureProps) {
   const groupRef = useRef<THREE.Group | null>(null)
   const wireframeRef = useRef<THREE.Mesh | null>(null)
+  const coreMatRef = useRef<THREE.MeshStandardMaterial | null>(null)
+  const wireMatRef = useRef<THREE.MeshBasicMaterial | null>(null)
+  const ringMatRef = useRef<THREE.MeshBasicMaterial | null>(null)
   const pointerRef = useRef({ x: 0, y: 0 })
+
+  const initialCoreColor = useMemo(
+    () => (isDark ? DARK_CORE_COLOR.clone() : LIGHT_CORE_COLOR.clone()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  )
+  const initialWireColor = useMemo(
+    () => (isDark ? DARK_WIRE_COLOR.clone() : LIGHT_WIRE_COLOR.clone()),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  )
 
   useEffect(() => {
     if (isMobile || prefersReducedMotion) return
@@ -36,37 +57,79 @@ function Sculpture({ isMobile, prefersReducedMotion }: SculptureProps) {
   }, [isMobile, prefersReducedMotion])
 
   useFrame((state, delta) => {
+    // Smoothly transition sculpture materials when theme switches
+    const colorLerpFactor = Math.min(1, delta * 6)
+    const targetCore = isDark ? DARK_CORE_COLOR : LIGHT_CORE_COLOR
+    const targetWire = isDark ? DARK_WIRE_COLOR : LIGHT_WIRE_COLOR
+
+    if (coreMatRef.current) {
+      coreMatRef.current.color.lerp(targetCore, colorLerpFactor)
+      coreMatRef.current.roughness = THREE.MathUtils.damp(
+        coreMatRef.current.roughness,
+        isDark ? 0.52 : 0.82,
+        6,
+        delta,
+      )
+      coreMatRef.current.metalness = THREE.MathUtils.damp(
+        coreMatRef.current.metalness,
+        isDark ? 0.38 : 0.08,
+        6,
+        delta,
+      )
+    }
+
+    if (wireMatRef.current) {
+      wireMatRef.current.color.lerp(targetWire, colorLerpFactor)
+    }
+
+    if (ringMatRef.current) {
+      ringMatRef.current.color.lerp(targetWire, colorLerpFactor)
+    }
+
     const group = groupRef.current
     if (!group || prefersReducedMotion) return
 
     const elapsed = state.clock.getElapsedTime()
 
     if (isMobile) {
-      group.rotation.y = elapsed * 0.22
-      group.rotation.x = Math.sin(elapsed * 0.35) * 0.25
+      group.rotation.y = elapsed * 0.2
+      group.rotation.x = Math.sin(elapsed * 0.35) * 0.22
     } else {
-      const targetX = -pointerRef.current.y * 0.45 + Math.sin(elapsed * 0.3) * 0.08
+      const targetX =
+        -pointerRef.current.y * 0.45 + Math.sin(elapsed * 0.3) * 0.08
       const targetY = pointerRef.current.x * 0.65 + elapsed * 0.14
 
-      group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetX, 3.2, delta)
-      group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetY, 3.2, delta)
+      group.rotation.x = THREE.MathUtils.damp(
+        group.rotation.x,
+        targetX,
+        3.2,
+        delta,
+      )
+      group.rotation.y = THREE.MathUtils.damp(
+        group.rotation.y,
+        targetY,
+        3.2,
+        delta,
+      )
     }
 
     if (wireframeRef.current) {
-      wireframeRef.current.rotation.y = -elapsed * 0.08
-      wireframeRef.current.rotation.z = elapsed * 0.05
+      wireframeRef.current.rotation.y = -elapsed * 0.07
+      wireframeRef.current.rotation.z = elapsed * 0.04
     }
   })
 
-  const scale = isMobile ? 0.68 : 1.08
-  const position: [number, number, number] = isMobile ? [0, 0.35, 0] : [0, 0.05, 0]
+  const scale = isMobile ? 0.64 : 1.06
+  const position: [number, number, number] = isMobile
+    ? [0, 0.25, 0]
+    : [0, 0.04, 0]
 
   return (
     <Float
-      speed={prefersReducedMotion ? 0 : 1.5}
-      rotationIntensity={prefersReducedMotion ? 0 : 0.28}
-      floatIntensity={prefersReducedMotion ? 0 : 0.45}
-      floatingRange={[-0.1, 0.1]}
+      speed={prefersReducedMotion ? 0 : 1.4}
+      rotationIntensity={prefersReducedMotion ? 0 : 0.24}
+      floatIntensity={prefersReducedMotion ? 0 : 0.4}
+      floatingRange={[-0.08, 0.08]}
     >
       <group
         ref={groupRef}
@@ -74,32 +137,39 @@ function Sculpture({ isMobile, prefersReducedMotion }: SculptureProps) {
         position={position}
         rotation={[0.35, 0.5, 0.1]}
       >
-        {/* Core matte dark metallic faceted icosahedron */}
+        {/* Core matte sculptural icosahedron (ceramic in light, graphite in dark) */}
         <mesh>
-          <icosahedronGeometry args={[1.28, 1]} />
+          <icosahedronGeometry args={[1.26, 1]} />
           <meshStandardMaterial
-            color="#1a1a1d"
-            metalness={0.84}
-            roughness={0.34}
+            ref={coreMatRef}
+            color={initialCoreColor}
+            metalness={isDark ? 0.38 : 0.08}
+            roughness={isDark ? 0.52 : 0.82}
             flatShading
           />
         </mesh>
 
-        {/* Fine technical wireframe cage in accent #FF4D00 */}
+        {/* Ultra-subtle architectural wireframe */}
         <mesh ref={wireframeRef} scale={1.12}>
-          <icosahedronGeometry args={[1.28, 1]} />
+          <icosahedronGeometry args={[1.26, 1]} />
           <meshBasicMaterial
-            color="#FF4D00"
+            ref={wireMatRef}
+            color={initialWireColor}
             wireframe
             transparent
-            opacity={isMobile ? 0.22 : 0.3}
+            opacity={0.08}
           />
         </mesh>
 
-        {/* Subtle equatorial architectural ring */}
+        {/* Minimal equatorial hairline ring */}
         <mesh rotation={[Math.PI / 2.35, 0.25, 0]}>
-          <torusGeometry args={[1.72, 0.006, 16, 120]} />
-          <meshBasicMaterial color="#111111" transparent opacity={0.18} />
+          <torusGeometry args={[1.7, 0.005, 16, 120]} />
+          <meshBasicMaterial
+            ref={ringMatRef}
+            color={initialWireColor}
+            transparent
+            opacity={0.08}
+          />
         </mesh>
       </group>
     </Float>
@@ -107,6 +177,8 @@ function Sculpture({ isMobile, prefersReducedMotion }: SculptureProps) {
 }
 
 export function HeroCanvas() {
+  const { isDark } = useTheme()
+
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined'
       ? window.innerWidth < 768 ||
@@ -150,15 +222,23 @@ export function HeroCanvas() {
           powerPreference: 'high-performance',
         }}
       >
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[5, 6, 5]} intensity={1.8} color="#F2F2EE" />
-        <directionalLight position={[-4, -3, -2]} intensity={0.7} color="#FF4D00" />
+        <ambientLight intensity={isDark ? 0.35 : 0.9} />
+        <directionalLight
+          position={[5, 6, 5]}
+          intensity={isDark ? 1.5 : 1.15}
+          color="#FFFFFF"
+        />
+        <directionalLight
+          position={[-5, -3, -3]}
+          intensity={isDark ? 0.9 : 0.4}
+          color={isDark ? '#F2F2EE' : '#D4D4CC'}
+        />
 
-        {/* Procedural studio lighting for clean metallic reflections without external HDR fetches */}
+        {/* Procedural studio lighting tailored for matte ceramic (light) and rim-lit graphite (dark) */}
         <Environment resolution={256}>
           <Lightformer
             form="rect"
-            intensity={2.4}
+            intensity={isDark ? 2.2 : 1.4}
             position={[0, 5, 3]}
             rotation={[Math.PI / 2, 0, 0]}
             scale={[10, 4, 1]}
@@ -166,7 +246,7 @@ export function HeroCanvas() {
           />
           <Lightformer
             form="rect"
-            intensity={1.2}
+            intensity={isDark ? 1.4 : 0.9}
             position={[-6, 1, 2]}
             rotation={[0, Math.PI / 2, 0]}
             scale={[6, 6, 1]}
@@ -174,16 +254,17 @@ export function HeroCanvas() {
           />
           <Lightformer
             form="ring"
-            intensity={1.6}
-            position={[5, -2, 1]}
+            intensity={isDark ? 1.2 : 0.35}
+            position={[5, -2, -2]}
             rotation={[0, -Math.PI / 2, 0]}
             scale={[4, 4, 1]}
-            color="#FF4D00"
+            color={isDark ? '#FF4D00' : '#EAEAE4'}
           />
         </Environment>
 
         <Sculpture
           isMobile={isMobile}
+          isDark={isDark}
           prefersReducedMotion={prefersReducedMotion}
         />
       </Canvas>

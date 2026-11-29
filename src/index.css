@@ -52,3 +52,18 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+@keyframes hero-scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.hero-scroll-runner {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-scroll-line 1.8s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+}

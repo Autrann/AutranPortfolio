@@ -46,7 +46,7 @@ export interface TranslationDictionary {
 export const translations: Record<Language, TranslationDictionary> = {
   es: {
     nav: {
-      signatureDefault: 'Luis Montes',
+      signatureDefault: 'Luis Autran',
       signatureHover: 'Código por Luis',
       openMenu: 'Abrir menú de navegación',
       closeMenu: 'Cerrar menú de navegación',
@@ -72,11 +72,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       availability: 'Disponible para proyectos',
       disciplines: {
         software: {
-          title: 'Ingeniería de Software',
+          title: 'Ingeniero de Software',
           description: 'Sistemas fullstack, apps móviles y APIs escalables',
         },
         data: {
-          title: 'Datos y Operaciones',
+          title: 'Analista de Datos y Operaciones',
           description: 'Pipelines analíticos, automatización y modelos predictivos',
         },
       },
@@ -88,7 +88,7 @@ export const translations: Record<Language, TranslationDictionary> = {
   },
   en: {
     nav: {
-      signatureDefault: 'Luis Montes',
+      signatureDefault: 'Luis Autran',
       signatureHover: 'Code by Luis',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
@@ -114,11 +114,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       availability: 'Available for projects',
       disciplines: {
         software: {
-          title: 'Software Engineering',
+          title: 'Software Engineer',
           description: 'Fullstack systems, mobile apps & scalable APIs',
         },
         data: {
-          title: 'Data & Operations',
+          title: 'Data & Operations Analyst',
           description: 'Analytics pipelines, automation & predictive models',
         },
       },

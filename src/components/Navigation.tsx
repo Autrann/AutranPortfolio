@@ -534,7 +534,7 @@ export function Navigation({ isOpen, onOpenChange }: NavigationProps) {
             </div>
 
             <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
-              <span>Luis Fernando Montes</span>
+              <span>Luis Autran</span>
               <span>Portfolio &apos;27</span>
             </div>
           </div>

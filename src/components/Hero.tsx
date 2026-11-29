@@ -202,34 +202,34 @@ export function Hero({ ready }: HeroProps) {
                 }}
                 className="block will-change-transform"
               >
-                Montes
+                Autran
               </span>
             </span>
           </h1>
         </div>
 
         {/* Bottom discipline blocks + discreet center scroll cue */}
-        <div className="relative flex flex-col gap-6">
+        <div className="relative flex flex-col gap-7 sm:gap-8">
           <div
             ref={bottomRef}
-            className="flex flex-col gap-5 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 md:flex-row md:items-end md:justify-between md:gap-8 md:pt-6"
+            className="flex flex-col gap-6 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 md:flex-row md:items-end md:justify-between md:gap-10 md:pt-7"
           >
-            {/* Software Engineering */}
-            <div className="max-w-xs space-y-1.5">
-              <p className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500">
+            {/* Software Engineer */}
+            <div className="max-w-md space-y-2">
+              <p className="text-[clamp(1.35rem,2.4vw,2.25rem)] leading-[1.12] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500">
                 {t.hero.disciplines.software.title}
               </p>
-              <p className="text-sm font-normal leading-relaxed text-[var(--text-secondary)] transition-colors duration-500">
+              <p className="max-w-md text-sm leading-relaxed font-normal text-[var(--text-secondary)] transition-colors duration-500 md:text-base">
                 {t.hero.disciplines.software.description}
               </p>
             </div>
 
-            {/* Data & Operations */}
-            <div className="max-w-xs space-y-1.5 border-t border-[var(--border-color)] pt-5 transition-colors duration-500 md:border-t-0 md:pt-0 md:text-right">
-              <p className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500">
+            {/* Data & Operations Analyst */}
+            <div className="max-w-md space-y-2 border-t border-[var(--border-color)] pt-6 transition-colors duration-500 md:border-t-0 md:pt-0 md:text-right">
+              <p className="text-[clamp(1.35rem,2.4vw,2.25rem)] leading-[1.12] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500">
                 {t.hero.disciplines.data.title}
               </p>
-              <p className="text-sm font-normal leading-relaxed text-[var(--text-secondary)] transition-colors duration-500">
+              <p className="max-w-md text-sm leading-relaxed font-normal text-[var(--text-secondary)] transition-colors duration-500 md:ml-auto md:text-base">
                 {t.hero.disciplines.data.description}
               </p>
             </div>
@@ -238,7 +238,7 @@ export function Hero({ ready }: HeroProps) {
           {/* Discreet scroll indicator */}
           <div
             ref={scrollCueRef}
-            className="flex flex-col items-center gap-2 pt-1 md:pointer-events-none md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2"
+            className="flex flex-col items-center gap-2 pt-1 xl:pointer-events-none xl:absolute xl:bottom-0 xl:left-1/2 xl:-translate-x-1/2"
             aria-hidden="true"
           >
             <span className="font-mono text-[10px] tracking-[0.22em] text-[var(--text-secondary)] uppercase transition-colors duration-500">

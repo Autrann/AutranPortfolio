@@ -11,8 +11,6 @@ interface UseSmoothScrollOptions {
 
 export function useSmoothScroll({ locked = false }: UseSmoothScrollOptions = {}) {
   const lenisRef = useRef<Lenis | null>(null)
-  const lockedRef = useRef(locked)
-  lockedRef.current = locked
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -31,10 +29,6 @@ export function useSmoothScroll({ locked = false }: UseSmoothScrollOptions = {})
     })
 
     lenisRef.current = lenis
-
-    if (lockedRef.current) {
-      lenis.stop()
-    }
 
     const handleScroll = () => {
       ScrollTrigger.update()

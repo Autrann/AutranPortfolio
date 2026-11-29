@@ -24,7 +24,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
     width: typeof window !== 'undefined' ? window.innerWidth : 1440,
     height: typeof window !== 'undefined' ? window.innerHeight : 900,
   }))
-  const [isDone, setIsDone] = useState(false)
+  const [isDone, setIsDone] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
     const handleResize = () => {
@@ -38,14 +42,9 @@ export function Preloader({ onComplete }: PreloaderProps) {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // Step through the greeting sequence
+  // Step through the greeting sequence (or complete immediately under reduced motion)
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    if (prefersReducedMotion) {
-      setIsDone(true)
+    if (isDone) {
       onComplete()
       return
     }
@@ -58,7 +57,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
     }, delay)
 
     return () => window.clearTimeout(timeoutId)
-  }, [index, onComplete])
+  }, [index, isDone, onComplete])
 
   // Fade in the initial greeting cleanly
   useEffect(() => {

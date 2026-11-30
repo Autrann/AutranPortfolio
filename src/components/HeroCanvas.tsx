@@ -258,7 +258,7 @@ export function HeroCanvas() {
             position={[5, -2, -2]}
             rotation={[0, -Math.PI / 2, 0]}
             scale={[4, 4, 1]}
-            color={isDark ? '#FF4D00' : '#EAEAE4'}
+            color={isDark ? '#EC4899' : '#EAEAE4'}
           />
         </Environment>
 

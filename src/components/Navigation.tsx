@@ -280,7 +280,7 @@ export function Navigation({
           <a
             href="#home"
             onClick={handleHomeClick}
-            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+            className="group inline-flex items-center gap-2 text-sm font-medium tracking-[-0.01em] text-[var(--text-primary)] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           >
             <span
               className="inline-block text-base leading-none transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:rotate-[360deg]"
@@ -316,7 +316,7 @@ export function Navigation({
               type="button"
               onClick={toggleLanguage}
               aria-label={t.nav.switchLanguage}
-              className="flex h-9 cursor-pointer items-center gap-1.5 px-2 font-mono text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase transition-colors duration-300 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+              className="flex h-9 cursor-pointer items-center gap-1.5 px-2 font-mono text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase transition-colors duration-300 hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               <span
                 className={
@@ -347,7 +347,7 @@ export function Navigation({
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? t.nav.switchToLight : t.nav.switchToDark}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)] transition-colors duration-300 hover:border-[#FF4D00] hover:text-[#FF4D00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)] transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
             >
               {isDark ? (
                 <Sun className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -367,17 +367,17 @@ export function Navigation({
             aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={isOpen}
             aria-controls="site-navigation-drawer"
-            className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:h-16 sm:w-16 ${
+            className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:h-16 sm:w-16 ${
               isOpen
-                ? 'border-[#FF4D00] bg-[#FF4D00]'
+                ? 'border-[var(--accent)] bg-[var(--accent)]'
                 : isDark
-                  ? 'border-[#F2F2EE]/15 bg-[#F2F2EE] hover:border-[#FF4D00]'
-                  : 'border-[#111111]/10 bg-[#111111] hover:border-[#FF4D00]'
+                  ? 'border-[#F2F2EE]/15 bg-[#F2F2EE] hover:border-[var(--accent)]'
+                  : 'border-[#111111]/10 bg-[#111111] hover:border-[var(--accent)]'
             }`}
           >
             {/* Hover fill sweep */}
             <span
-              className={`pointer-events-none absolute inset-0 rounded-full bg-[#FF4D00] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+              className={`pointer-events-none absolute inset-0 rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
                 isOpen ? 'scale-100' : 'scale-0 group-hover:scale-100'
               }`}
               aria-hidden="true"
@@ -458,7 +458,7 @@ export function Navigation({
               <span
                 ref={indicatorRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 rounded-full bg-[#FF4D00] will-change-transform"
+                className="pointer-events-none absolute top-0 left-0 h-2.5 w-2.5 rounded-full bg-[var(--accent)] will-change-transform"
               />
 
               {NAV_ITEMS.map((item, idx) => {
@@ -479,7 +479,7 @@ export function Navigation({
                         onClick={(event) => handleLinkClick(event, item)}
                         onFocus={() => setHoveredId(item.id)}
                         onBlur={() => setHoveredId(null)}
-                        className={`group inline-flex items-baseline py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${
+                        className={`group inline-flex items-baseline py-1 text-[clamp(1.75rem,6.5vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.03em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${
                           isCurrent
                             ? 'text-[#F2F2EE]'
                             : 'text-[#F2F2EE]/60 hover:text-[#F2F2EE]'
@@ -538,7 +538,7 @@ export function Navigation({
                 tabIndex={isOpen ? 0 : -1}
                 onClick={toggleTheme}
                 aria-label={isDark ? t.nav.switchToLight : t.nav.switchToDark}
-                className="inline-flex cursor-pointer items-center gap-2 font-mono text-xs tracking-[0.14em] text-[#F2F2EE]/75 uppercase transition-colors hover:text-[#FF4D00]"
+                className="inline-flex cursor-pointer items-center gap-2 font-mono text-xs tracking-[0.14em] text-[#F2F2EE]/75 uppercase transition-colors hover:text-[var(--accent)]"
               >
                 {isDark ? (
                   <>

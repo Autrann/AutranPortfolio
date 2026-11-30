@@ -23,7 +23,7 @@
   --text-primary: #111111;
   --text-secondary: #555555;
   --border-color: rgba(17, 17, 17, 0.12);
-  --accent: #FF4D00;
+  --accent: #DB2777;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -44,7 +44,7 @@ html.dark {
   --text-primary: #F2F2EE;
   --text-secondary: #A1A1AA;
   --border-color: rgba(242, 242, 238, 0.12);
-  --accent: #FF4D00;
+  --accent: #EC4899;
 }
 
 @layer base {

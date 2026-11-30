@@ -76,7 +76,7 @@ function ProjectPreviewVisual({
                       {node}
                     </span>
                     {i < 3 && (
-                      <span className="h-px w-3 shrink-0 bg-[#FF4D00]/70" />
+                      <span className="h-px w-3 shrink-0 bg-[var(--accent)]/70" />
                     )}
                   </div>
                 ))}
@@ -88,7 +88,7 @@ function ProjectPreviewVisual({
                 <div className="flex h-24 w-14 flex-col justify-between rounded-xl border border-[#F2F2EE]/22 bg-[#0D0D0F]/70 p-2">
                   <div className="mx-auto h-1 w-5 rounded-full bg-[#F2F2EE]/25" />
                   <div className="space-y-1.5">
-                    <div className="h-2.5 w-full rounded-sm bg-[#FF4D00]/80" />
+                    <div className="h-2.5 w-full rounded-sm bg-[var(--accent)]/80" />
                     <div className="h-1.5 w-3/4 rounded-sm bg-[#F2F2EE]/25" />
                     <div className="h-1.5 w-1/2 rounded-sm bg-[#F2F2EE]/15" />
                   </div>
@@ -112,7 +112,7 @@ function ProjectPreviewVisual({
                     <div className="space-y-1">
                       <div
                         className={`h-1.5 w-full rounded-sm ${
-                          idx === 1 ? 'bg-[#FF4D00]/85' : 'bg-[#F2F2EE]/20'
+                          idx === 1 ? 'bg-[var(--accent)]/85' : 'bg-[#F2F2EE]/20'
                         }`}
                       />
                       <div className="h-1 w-2/3 rounded-sm bg-[#F2F2EE]/15" />
@@ -125,7 +125,7 @@ function ProjectPreviewVisual({
             {project.demoType === 'meta' && (
               <div className="flex items-center gap-4">
                 <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-[#F2F2EE]/20">
-                  <div className="h-10 w-10 rotate-45 border border-[#FF4D00]/75" />
+                  <div className="h-10 w-10 rotate-45 border border-[var(--accent)]/75" />
                 </div>
                 <div className="space-y-1 font-mono text-[10px] text-[#F2F2EE]/70">
                   <p className="text-[#F2F2EE]">GSAP + Three.js</p>
@@ -389,7 +389,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onFocus={() => setHoveredIndex(index)}
                 onBlur={() => setHoveredIndex(null)}
-                className={`group flex w-full cursor-pointer flex-col gap-4 py-8 text-left transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-11 lg:active:scale-100 ${
+                className={`group flex w-full cursor-pointer flex-col gap-4 py-8 text-left transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:py-9 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:py-11 lg:active:scale-100 ${
                   isRowDimmed ? 'opacity-40' : 'opacity-100'
                 }`}
               >

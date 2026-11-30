@@ -60,7 +60,7 @@ function FigmaDemo({
         <div className="relative aspect-[9/18.5] w-full overflow-hidden rounded-[2rem] bg-[#141416]">
           {!isLoaded && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#141416] p-6 text-center">
-              <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#F2F2EE]/20 border-t-[#FF4D00]" />
+              <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#F2F2EE]/20 border-t-[var(--accent)]" />
               <p className="font-mono text-[11px] tracking-[0.12em] text-[#F2F2EE]/60 uppercase">
                 {loadingLabel}
               </p>
@@ -201,7 +201,7 @@ function GalleryDemo({
               {hasFailed ? (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-[#F2F2EE]">
                   <ImageOff
-                    className="h-7 w-7 text-[#FF4D00]"
+                    className="h-7 w-7 text-[var(--accent)]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
@@ -552,7 +552,7 @@ export function ProjectModal({
             type="button"
             onClick={() => handleAnimatedClose()}
             aria-label={t.projects.closeModal}
-            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#F2F2EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:h-14 sm:w-14"
+            className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[#F2F2EE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:h-14 sm:w-14"
           >
             <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </button>

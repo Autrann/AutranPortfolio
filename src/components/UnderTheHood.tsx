@@ -304,7 +304,7 @@ export function UnderTheHood() {
                   aria-checked={xrayMode}
                   aria-label={`${t.underTheHood.xrayLabel} blueprint mode`}
                   onClick={() => setXrayMode((prev) => !prev)}
-                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${
+                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${
                     xrayMode
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[#F2F2EE]'
                       : 'border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
@@ -352,7 +352,7 @@ export function UnderTheHood() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveModuleId(mod.id)}
-                    className={`flex cursor-pointer flex-col items-start gap-1 rounded-xl border px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00] ${
+                    className={`flex cursor-pointer flex-col items-start gap-1 rounded-xl border px-3.5 py-3 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                       isSelected
                         ? 'border-[var(--accent)] bg-[var(--accent)]/8 text-[var(--text-primary)]'
                         : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--text-primary)]/35 hover:text-[var(--text-primary)]'
@@ -444,7 +444,7 @@ export function UnderTheHood() {
                         y1={baseLineY}
                         x2="200"
                         y2={controlY}
-                        stroke="#FF4D00"
+                        stroke="var(--accent)"
                         strokeWidth="1"
                         strokeDasharray="4 4"
                         opacity="0.7"
@@ -454,18 +454,18 @@ export function UnderTheHood() {
                         y1={baseLineY}
                         x2="200"
                         y2={controlY}
-                        stroke="#FF4D00"
+                        stroke="var(--accent)"
                         strokeWidth="1"
                         strokeDasharray="4 4"
                         opacity="0.7"
                       />
-                      <circle cx="200" cy={apexY} r="3.5" fill="#FF4D00" />
+                      <circle cx="200" cy={apexY} r="3.5" fill="var(--accent)" />
                       <circle
                         cx="200"
                         cy={Math.min(168, controlY)}
                         r="4.5"
                         fill="none"
-                        stroke="#FF4D00"
+                        stroke="var(--accent)"
                         strokeWidth="1.5"
                       />
                     </svg>
@@ -486,7 +486,7 @@ export function UnderTheHood() {
                       value={curveAmount}
                       onChange={(e) => setCurveAmount(Number(e.target.value))}
                       aria-label={t.underTheHood.scrubberLabel}
-                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--border-color)] accent-[#FF4D00]"
+                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--border-color)] accent-[var(--accent)]"
                     />
                   </div>
                 </div>

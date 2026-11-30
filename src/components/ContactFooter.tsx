@@ -36,7 +36,7 @@ function RollLink({
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       download={download || undefined}
-      className={`group inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] ${className}`.trim()}
+      className={`group inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${className}`.trim()}
     >
       <span className="relative inline-grid overflow-hidden leading-tight">
         <span className="col-start-1 row-start-1 block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] md:group-hover:-translate-y-full">
@@ -369,7 +369,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
                   onMouseEnter={handleButtonEnter}
                   onMouseLeave={handleButtonLeave}
                   aria-live="polite"
-                  className="relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] p-4 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00] sm:h-40 sm:w-40"
+                  className="relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[var(--accent)] p-4 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:h-40 sm:w-40"
                 >
                   {/* Rising/exiting circular liquid fill */}
                   <div
@@ -494,7 +494,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
               <button
                 type="button"
                 onClick={onBackToTop}
-                className="group inline-flex cursor-pointer items-center gap-2 text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF4D00]"
+                className="group inline-flex cursor-pointer items-center gap-2 text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
               >
                 <span>{t.contact.backToTop}</span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] transition-colors duration-300 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#F2F2EE]">

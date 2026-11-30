@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AboutIntro } from './components/AboutIntro'
 import { AmbientBackground } from './components/AmbientBackground'
 import { ContactFooter } from './components/ContactFooter'
@@ -7,12 +8,17 @@ import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
 import { Navigation } from './components/Navigation'
 import { Preloader } from './components/Preloader'
-import { ProjectModal } from './components/ProjectModal'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
 import { TechStack } from './components/TechStack'
 import { UnderTheHood } from './components/UnderTheHood'
 import type { ProjectEntry } from './data/portfolioData'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((module) => ({
+    default: module.ProjectModal,
+  })),
+)
 
 export default function App() {
   const [isPreloading, setIsPreloading] = useState(true)
@@ -22,6 +28,21 @@ export default function App() {
   const lenisRef = useSmoothScroll({
     locked: isPreloading || isMenuOpen || activeProject !== null,
   })
+
+  // Refresh ScrollTrigger measurements once web fonts finish loading
+  useEffect(() => {
+    let isMounted = true
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (isMounted) {
+          ScrollTrigger.refresh()
+        }
+      })
+    }
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   const handlePreloaderComplete = useCallback(() => {
     setIsPreloading(false)
@@ -88,11 +109,15 @@ export default function App() {
         <ContactFooter onBackToTop={handleBackToTop} />
       </main>
 
-      <ProjectModal
-        project={activeProject}
-        onClose={handleCloseProject}
-        onNavigateToSection={handleNavigate}
-      />
+      {activeProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={activeProject}
+            onClose={handleCloseProject}
+            onNavigateToSection={handleNavigate}
+          />
+        </Suspense>
+      )}
     </>
   )
 }

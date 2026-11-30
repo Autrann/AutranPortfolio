@@ -22,7 +22,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 function readStoredTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (stored === 'dark' || stored === 'light') {
@@ -31,18 +31,25 @@ function readStoredTheme(): Theme {
   } catch {
     // Ignore storage access errors in restricted browsing contexts
   }
-  return 'light'
+  return 'dark'
 }
 
 function applyThemeToDocument(theme: Theme) {
   const root = document.documentElement
   root.classList.toggle('dark', theme === 'dark')
 
-  const meta = document.querySelector<HTMLMetaElement>(
+  const colorSchemeMeta = document.querySelector<HTMLMetaElement>(
     'meta[name="color-scheme"]',
   )
-  if (meta) {
-    meta.content = theme
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = theme
+  }
+
+  const themeColorMeta = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  )
+  if (themeColorMeta) {
+    themeColorMeta.content = theme === 'dark' ? '#0D0D0F' : '#F2F2EE'
   }
 }
 

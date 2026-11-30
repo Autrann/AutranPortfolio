@@ -7,17 +7,21 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0D0D0F" />
     <script>
       try {
         var stored = localStorage.getItem('portfolio-theme');
-        var isDark = stored === 'dark';
+        var isDark = stored !== 'light';
+        var resolved = isDark ? 'dark' : 'light';
         if (isDark) document.documentElement.classList.add('dark');
-        var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta && (stored === 'light' || stored === 'dark')) {
-          meta.content = stored;
-        }
-      } catch (e) {}
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = resolved;
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = isDark ? '#0D0D0F' : '#F2F2EE';
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
     </script>
     <title>Luis Autran — Software Engineer &amp; Data Analyst</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -235,7 +235,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     contact: {
       eyebrow: 'Contacto',
-      headline: '¿Construimos algo juntos?',
+      headline: 'Hablemos de tu próximo proyecto.',
       copyEmail: 'Copiar correo',
       copied: '¡Copiado!',
       directEmailLabel: 'O escríbeme directo a',
@@ -359,7 +359,7 @@ export const translations: Record<Language, TranslationDictionary> = {
     },
     contact: {
       eyebrow: 'Contact',
-      headline: "Let's build something together.",
+      headline: "Let's talk about your next project.",
       copyEmail: 'Copy email',
       copied: 'Copied!',
       directEmailLabel: 'Or reach out directly at',

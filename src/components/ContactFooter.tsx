@@ -320,7 +320,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 sm:gap-20">
           {/* Top CTA: availability + 3D kinetic headline + liquid-fill magnetic button */}
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-6 lg:max-w-3xl">
+            <div className="max-w-4xl space-y-6">
               {/* Eyebrow + live availability badge */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs tracking-[0.16em] uppercase">
                 <span className="text-[var(--text-secondary)]">
@@ -343,7 +343,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
                 <h2
                   ref={headlineRef}
                   id="contact-heading"
-                  className="text-[clamp(2.25rem,6.2vw,5.5rem)] leading-[1.02] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500"
+                  className="max-w-4xl text-balance text-[clamp(2.25rem,6vw,5.25rem)] leading-[1.03] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500"
                 >
                   {headlineWords.map((word, idx) => (
                     <span

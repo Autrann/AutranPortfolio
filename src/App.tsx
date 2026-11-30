@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { AboutIntro } from './components/AboutIntro'
+import { ContactFooter } from './components/ContactFooter'
 import { Education } from './components/Education'
 import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
@@ -8,6 +9,7 @@ import { Preloader } from './components/Preloader'
 import { ProjectModal } from './components/ProjectModal'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
 import { TechStack } from './components/TechStack'
+import { UnderTheHood } from './components/UnderTheHood'
 import type { ProjectEntry } from './data/portfolioData'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
@@ -50,6 +52,18 @@ export default function App() {
     [lenisRef],
   )
 
+  const handleBackToTop = useCallback(() => {
+    const lenis = lenisRef.current
+    if (lenis) {
+      lenis.scrollTo(0, {
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [lenisRef])
+
   return (
     <>
       {isPreloading && <Preloader onComplete={handlePreloaderComplete} />}
@@ -67,6 +81,8 @@ export default function App() {
         <TechStack />
         <Education />
         <ProjectsShowcase onSelectProject={setActiveProject} />
+        <UnderTheHood />
+        <ContactFooter onBackToTop={handleBackToTop} />
       </main>
 
       <ProjectModal

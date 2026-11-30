@@ -105,3 +105,9 @@ html.lenis body {
     animation: hero-scroll-line 1.8s cubic-bezier(0.76, 0, 0.24, 1) infinite;
   }
 }
+
+/* Under the Hood X-Ray / Blueprint inspection mode */
+[data-xray="true"] [data-xray-box] {
+  outline: 1px dashed var(--accent);
+  outline-offset: -1px;
+}

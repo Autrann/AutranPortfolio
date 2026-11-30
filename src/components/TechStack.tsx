@@ -102,7 +102,7 @@ export function TechStack() {
   return (
     <section
       ref={sectionRef}
-      id="under-the-hood"
+      id="tech-stack"
       aria-labelledby="stack-heading"
       className="w-full overflow-x-hidden border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-20 lg:px-14 lg:py-24"
     >

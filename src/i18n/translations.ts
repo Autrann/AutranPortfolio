@@ -82,6 +82,42 @@ export interface TranslationDictionary {
     metaTeaserBody: string
     metaTeaserCta: string
   }
+  underTheHood: {
+    eyebrow: string
+    heading: string
+    subtitle: string
+    fpsLabel: string
+    viewportLabel: string
+    velocityLabel: string
+    xrayLabel: string
+    xrayActive: string
+    xrayInactive: string
+    labEyebrow: string
+    scrubberLabel: string
+    scrubberCurveDepth: string
+    scrubberFlat: string
+    scrubberCurved: string
+    webglThemeLabel: string
+    webglDprLabel: string
+    webglMaterialLight: string
+    webglMaterialDark: string
+    scrollPipelineLabel: string
+    magneticPadLabel: string
+    magneticPadHint: string
+    pointerFine: string
+    pointerCoarse: string
+  }
+  contact: {
+    eyebrow: string
+    headline: string
+    copyEmail: string
+    copied: string
+    directEmailLabel: string
+    downloadCv: string
+    socialsLabel: string
+    localTimeLabel: string
+    backToTop: string
+  }
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
@@ -171,6 +207,43 @@ export const translations: Record<Language, TranslationDictionary> = {
         'El análisis completo de arquitectura, sincronización Lenis + GSAP, iluminación procedural de Three.js y métricas de rendimiento se desplegará en la sección "Bajo el Capó".',
       metaTeaserCta: 'Ir a Bajo el Capó',
     },
+    underTheHood: {
+      eyebrow: 'Bajo el Capó',
+      heading: 'Este portafolio, diseccionado como sistema.',
+      subtitle:
+        'Telemetría en tiempo real y laboratorio interactivo con la ingeniería detrás de las animaciones, el 3D y el rendimiento a 60 FPS.',
+      fpsLabel: 'FPS',
+      viewportLabel: 'Viewport',
+      velocityLabel: 'Scroll',
+      xrayLabel: 'X-Ray',
+      xrayActive: 'Activo',
+      xrayInactive: 'Inactivo',
+      labEyebrow: 'Laboratorio de Arquitectura',
+      scrubberLabel: 'Deforma la curva Bézier de la cortina en vivo',
+      scrubberCurveDepth: 'Curvatura',
+      scrubberFlat: 'Plano',
+      scrubberCurved: 'Curva',
+      webglThemeLabel: 'Tema activo',
+      webglDprLabel: 'Límite DPR',
+      webglMaterialLight: 'Cerámica mate #DCDCD6 · Wire 8%',
+      webglMaterialDark: 'Grafito mate #1D1D22 · Wire 8%',
+      scrollPipelineLabel: 'Pipeline sincronizado por frame',
+      magneticPadLabel: 'Prueba el retorno elástico',
+      magneticPadHint: 'Mueve el cursor sobre el nodo',
+      pointerFine: 'Puntero fino (Desktop)',
+      pointerCoarse: 'Puntero táctil (Desactivado)',
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      headline: '¿Construimos algo juntos?',
+      copyEmail: 'Copiar correo',
+      copied: '¡Copiado!',
+      directEmailLabel: 'O escríbeme directo a',
+      downloadCv: 'Descargar CV',
+      socialsLabel: 'Redes',
+      localTimeLabel: 'Hora local',
+      backToTop: 'Volver arriba',
+    },
   },
   en: {
     nav: {
@@ -257,6 +330,43 @@ export const translations: Record<Language, TranslationDictionary> = {
       metaTeaserBody:
         'The complete breakdown of architecture, Lenis + GSAP ticker sync, procedural Three.js lighting, and frame-rate budgets lives in the "Under the Hood" section.',
       metaTeaserCta: 'Jump to Under the Hood',
+    },
+    underTheHood: {
+      eyebrow: 'Under the Hood',
+      heading: 'This portfolio, dissected as an engineering system.',
+      subtitle:
+        'Live runtime telemetry and an interactive lab breaking down the motion math, WebGL sculpture, and 60 FPS architecture powering this site.',
+      fpsLabel: 'FPS',
+      viewportLabel: 'Viewport',
+      velocityLabel: 'Scroll',
+      xrayLabel: 'X-Ray',
+      xrayActive: 'Active',
+      xrayInactive: 'Off',
+      labEyebrow: 'Architecture Lab',
+      scrubberLabel: 'Deform the curtain Bézier curve live',
+      scrubberCurveDepth: 'Curve depth',
+      scrubberFlat: 'Flat',
+      scrubberCurved: 'Curved',
+      webglThemeLabel: 'Active theme',
+      webglDprLabel: 'DPR cap',
+      webglMaterialLight: 'Matte ceramic #DCDCD6 · 8% wire',
+      webglMaterialDark: 'Matte graphite #1D1D22 · 8% wire',
+      scrollPipelineLabel: 'Per-frame synchronized pipeline',
+      magneticPadLabel: 'Test elastic spring-back',
+      magneticPadHint: 'Move cursor over the node',
+      pointerFine: 'Fine pointer (Desktop)',
+      pointerCoarse: 'Coarse touch (Disabled)',
+    },
+    contact: {
+      eyebrow: 'Contact',
+      headline: "Let's build something together.",
+      copyEmail: 'Copy email',
+      copied: 'Copied!',
+      directEmailLabel: 'Or reach out directly at',
+      downloadCv: 'Download CV',
+      socialsLabel: 'Socials',
+      localTimeLabel: 'Local time',
+      backToTop: 'Back to top',
     },
   },
 }

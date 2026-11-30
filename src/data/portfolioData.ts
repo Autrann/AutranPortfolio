@@ -78,6 +78,33 @@ export interface ProjectEntry {
   previewMeta: LocalizedText
 }
 
+export type ArchitectureModuleId =
+  | 'curtain'
+  | 'webgl'
+  | 'scroll'
+  | 'magnetic'
+
+export interface ArchitectureModule {
+  id: ArchitectureModuleId
+  title: LocalizedText
+  tag: string
+  summary: LocalizedText
+  details: {
+    es: readonly string[]
+    en: readonly string[]
+  }
+  snippet: string
+}
+
+export interface ContactProfile {
+  email: string
+  location: string
+  githubUrl: string
+  linkedinUrl: string
+  /** Coloca tu PDF en public/CV_Luis_Autran.pdf o cambia esta ruta aquí */
+  cvPath: string
+}
+
 /**
  * Helper para resolver texto localizado según el idioma activo.
  */
@@ -495,3 +522,120 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
   },
 ]
+
+// ============================================================================
+// UNDER THE HOOD — PILARES DE ARQUITECTURA DE ESTE PORTAFOLIO
+// ============================================================================
+export const ARCHITECTURE_MODULES: readonly ArchitectureModule[] = [
+  {
+    id: 'curtain',
+    title: {
+      es: 'Curtain Morphing',
+      en: 'Curtain Morphing',
+    },
+    tag: 'SVG + GSAP',
+    summary: {
+      es: 'El preloader y el menú lateral deforman una curva Bézier cuadrática (Q) mientras se trasladan en GPU, logrando un borde líquido que se aplana al salir.',
+      en: 'Both the preloader and side drawer morph a quadratic Bézier curve (Q) while translating on the GPU, creating a liquid edge that flattens on exit.',
+    },
+    details: {
+      es: [
+        'Misma estructura de comandos SVG (M L L Q L) para interpolación directa con gsap.to(..., { attr: { d } }).',
+        'Contenedor animado únicamente con transform (y / xPercent) para mantener 60 FPS sin reflujos.',
+        'Bloqueo sincronizado de Lenis durante el preloader y liberación automática al completar.',
+      ],
+      en: [
+        'Matching SVG command topology (M L L Q L) enables direct interpolation via gsap.to(..., { attr: { d } }).',
+        'Container translates strictly via GPU transform (y / xPercent) for 60 FPS with zero layout thrash.',
+        'Lenis scroll is locked during the preloader and released automatically on timeline completion.',
+      ],
+    },
+    snippet: `M0 0 L\${w} 0 L\${w} \${h} Q\${w/2} \${h + depth} 0 \${h} Z`,
+  },
+  {
+    id: 'webgl',
+    title: {
+      es: 'WebGL & Colorimetría',
+      en: 'WebGL & Colorimetry',
+    },
+    tag: 'Three.js / R3F',
+    summary: {
+      es: 'Escultura geométrica en React Three Fiber con iluminación procedural sin HDR externos y transición suave de materiales según el tema Claro/Oscuro.',
+      en: 'Geometric sculpture in React Three Fiber with procedural studio lighting (zero external HDR fetches) and smooth material transitions synced to Light/Dark theme.',
+    },
+    details: {
+      es: [
+        'Throttling adaptativo de densidad de píxeles: dpr={[1, 1.5]} en mobile y dpr={[1, 2]} en desktop.',
+        'Interpolación en tiempo real de color y roughness (cerámica #DCDCD6 en claro vs. grafito #1D1D22 en oscuro).',
+        'Rotación con THREE.MathUtils.damp siguiendo el puntero en desktop y deriva orgánica en pantallas táctiles.',
+      ],
+      en: [
+        'Adaptive pixel ratio throttling: dpr={[1, 1.5]} on mobile and dpr={[1, 2]} on desktop.',
+        'Real-time color and roughness lerping (matte ceramic #DCDCD6 in light vs. graphite #1D1D22 in dark).',
+        'Frame-rate-independent THREE.MathUtils.damp pointer tracking on desktop and organic drift on touch screens.',
+      ],
+    },
+    snippet: `coreMat.color.lerp(isDark ? DARK_CORE : LIGHT_CORE, delta * 6)`,
+  },
+  {
+    id: 'scroll',
+    title: {
+      es: 'Coreografía de Scroll',
+      en: 'Scroll Choreography',
+    },
+    tag: 'Lenis + ScrollTrigger',
+    summary: {
+      es: 'Un solo bucle de animación gobierna toda la página: Lenis alimenta a ScrollTrigger dentro del ticker de GSAP y gsap.matchMedia() separa físicas desktop y mobile.',
+      en: 'A single animation loop drives the entire site: Lenis feeds ScrollTrigger inside GSAP’s ticker, while gsap.matchMedia() isolates desktop and mobile 3D physics.',
+    },
+    details: {
+      es: [
+        'gsap.ticker.add((t) => lenis.raf(t * 1000)) con lagSmoothing(0) elimina desfasamientos entre scroll y triggers.',
+        'Apilamiento físico en ExperienceStack con sticky + transformOrigin: center top y perspectiva 3D en mobile.',
+        'Limpieza garantizada con gsap.context() y mm.revert(), más soporte total a prefers-reduced-motion.',
+      ],
+      en: [
+        'gsap.ticker.add((t) => lenis.raf(t * 1000)) with lagSmoothing(0) eliminates scroll-to-trigger drift.',
+        'Physical deck stacking in ExperienceStack with sticky + transformOrigin: center top and 3D perspective on mobile.',
+        'Guaranteed cleanup via gsap.context() and mm.revert(), plus full prefers-reduced-motion compliance.',
+      ],
+    },
+    snippet: `lenis.on('scroll', ScrollTrigger.update); gsap.ticker.lagSmoothing(0)`,
+  },
+  {
+    id: 'magnetic',
+    title: {
+      es: 'Física Magnética & iOS',
+      en: 'Magnetic Physics & iOS',
+    },
+    tag: 'quickTo + 100dvh',
+    summary: {
+      es: 'Atracción táctil con gsap.quickTo y retorno elástico en desktop, desactivación automática en touch y soporte real de viewport dinámico y safe areas en iOS.',
+      en: 'Tactile attraction via gsap.quickTo with elastic spring-back on desktop, automatic disable on touch, and dynamic viewport + iOS safe-area handling.',
+    },
+    details: {
+      es: [
+        'gsap.quickTo reutiliza tweens internos con elastic.out(1, 0.3) sin crear instancias en cada mousemove.',
+        'Detección de (pointer: coarse) para desactivar el magnetismo en celular y proteger gestos de scroll/tap.',
+        'Modales y menú en h-[100dvh] con viewport-fit=cover y padding calc(... + env(safe-area-inset-bottom)).',
+      ],
+      en: [
+        'gsap.quickTo reuses internal tweens with elastic.out(1, 0.3) without allocating new tweens per mousemove.',
+        '(pointer: coarse) detection automatically disables magnetism on touch devices to protect scroll/tap gestures.',
+        'Overlays use h-[100dvh], viewport-fit=cover, and calc(... + env(safe-area-inset-bottom)) for iOS Safari.',
+      ],
+    },
+    snippet: `gsap.quickTo(el, 'x', { duration: 1, ease: 'elastic.out(1, 0.3)' })`,
+  },
+]
+
+// ============================================================================
+// CONTACTO, REDES Y CV (CENTRALIZADO PARA EDICIÓN RÁPIDA)
+// ============================================================================
+export const CONTACT_DATA: ContactProfile = {
+  email: 'luis.autran@hotmail.com',
+  location: 'San Luis Potosí, MX',
+  githubUrl: 'https://github.com/Autrann',
+  linkedinUrl: 'https://www.linkedin.com/in/luis-autran',
+  cvPath: '/CV_Luis_Autran.pdf',
+}

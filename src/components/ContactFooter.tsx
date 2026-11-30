@@ -296,7 +296,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
       ref={footerRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative w-full overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500"
+      className="relative w-full overflow-x-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
     >
       {/* 1. Scroll-linked SVG curtain curve transition (echo of Preloader) */}
       <div
@@ -306,7 +306,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
         <svg
           viewBox="0 0 1440 124"
           preserveAspectRatio="none"
-          className="block h-full w-full fill-[var(--bg-secondary)] transition-colors duration-500"
+          className="block h-full w-full fill-[var(--bg-secondary)]/55 transition-colors duration-500"
         >
           <path
             ref={curvePathRef}

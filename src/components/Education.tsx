@@ -103,7 +103,7 @@ export function Education() {
       ref={sectionRef}
       id="education"
       aria-labelledby="education-heading"
-      className="w-full border-t border-[var(--border-color)] bg-[var(--bg-secondary)] px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-24 lg:px-14 lg:py-28"
+      className="w-full border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/55 px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-24 lg:px-14 lg:py-28"
     >
       <div
         ref={contentRef}

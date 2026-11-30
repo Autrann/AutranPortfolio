@@ -150,7 +150,7 @@ export function Hero({ ready }: HeroProps) {
       ref={sectionRef}
       id="home"
       aria-label={t.hero.sectionLabel}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
     >
       {/* Interactive Three.js sculpture layer */}
       <HeroCanvas />

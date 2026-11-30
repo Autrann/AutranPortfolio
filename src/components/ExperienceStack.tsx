@@ -82,7 +82,7 @@ export function ExperienceStack() {
       ref={sectionRef}
       id="experience"
       aria-labelledby="experience-heading"
-      className="w-full border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-8 sm:py-28 lg:px-14 lg:py-36"
+      className="w-full border-t border-[var(--border-color)] bg-transparent px-4 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-8 sm:py-28 lg:px-14 lg:py-36"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Section header */}

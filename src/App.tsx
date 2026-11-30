@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { AboutIntro } from './components/AboutIntro'
+import { AmbientBackground } from './components/AmbientBackground'
 import { ContactFooter } from './components/ContactFooter'
 import { Education } from './components/Education'
 import { ExperienceStack } from './components/ExperienceStack'
@@ -66,6 +67,8 @@ export default function App() {
 
   return (
     <>
+      <AmbientBackground />
+
       {isPreloading && <Preloader onComplete={handlePreloaderComplete} />}
 
       <Navigation
@@ -74,7 +77,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main className="w-full bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-500">
+      <main className="relative z-10 w-full bg-transparent text-[var(--text-primary)] transition-colors duration-500">
         <Hero ready={!isPreloading} />
         <AboutIntro />
         <ExperienceStack />

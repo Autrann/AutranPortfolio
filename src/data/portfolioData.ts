@@ -336,7 +336,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     liveUrl:
       'https://servicios.ing.uaslp.mx/gtm/projects/constancias/views/login.php',
     isConfidential: true,
-    previewImage: '/projects/uaslpPreview.jpg',
+    previewImage: '/projects/uaslpPreview.png',
     previewSurface: '#17191E',
     previewMeta: {
       es: 'Producción · Facultad de Ingeniería',
@@ -449,7 +449,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     figmaUrl:
       'https://www.figma.com/proto/yiUZuEBQ16H5hMqLWgCjdx/PennyPal?node-id=4-19&t=I99KydMoaX4if3Ex-1&starting-point-node-id=4%3A19',
     githubUrl: 'https://github.com/Autrann/_PennyPal',
-    previewImage: '/projects/pennypalPreview.jpg',
+    previewImage: '/projects/pennypalPreview.png',
     previewSurface: '#181D1A',
     previewMeta: {
       es: 'Prototipo Interactivo · Figma',
@@ -489,7 +489,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
       '/projects/gofitSS4.jpeg',
       '/projects/gofitSS5.jpeg',
     ],
-    previewImage: '/projects/gofitSS1.jpg',
+    previewImage: '/projects/previewGoFitt.jpg',
     previewSurface: '#1D1A18',
     previewMeta: {
       es: 'Galería Móvil · React Native',
@@ -522,7 +522,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     tools: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Lenis'],
     demoType: 'meta',
     githubUrl: 'https://github.com/Autrann/AutranPortfolio',
-    previewImage: '/projects/portfolioPreview.jpg',
+    previewImage: '/projects/portfolioPreview.png',
     previewSurface: '#141416',
     previewMeta: {
       es: 'Arquitectura · 60 FPS WebGL + GSAP',

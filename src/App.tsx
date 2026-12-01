@@ -11,6 +11,8 @@ import { Preloader } from './components/Preloader'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
 import { TechStack } from './components/TechStack'
 import { UnderTheHood } from './components/UnderTheHood'
+import { XRayHUD } from './components/XRayHUD'
+import { useXRay } from './context/XRayContext'
 import type { ProjectEntry } from './data/portfolioData'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
@@ -21,6 +23,7 @@ const ProjectModal = lazy(() =>
 )
 
 export default function App() {
+  const { isXRay } = useXRay()
   const [isPreloading, setIsPreloading] = useState(true)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null)
@@ -118,6 +121,8 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {isXRay && <XRayHUD />}
     </>
   )
 }

@@ -134,7 +134,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         home: 'Inicio',
         about: 'Sobre mí',
         work: 'Proyectos',
-        underTheHood: 'Bajo el Capó',
+        underTheHood: '¿Qué estoy viendo?',
         contact: 'Contacto',
       },
       switchToLight: 'Cambiar a modo claro',
@@ -150,11 +150,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       disciplines: {
         software: {
           title: 'Ingeniero de Software',
-          description: 'Sistemas fullstack, apps móviles y APIs escalables',
+          description: 'Sistemas web fullstack, apps móviles y diseño de sistemas',
         },
         data: {
-          title: 'Analista de Datos y Operaciones',
-          description: 'Pipelines analíticos, automatización y modelos predictivos',
+          title: 'Analista de Datos & operaciones',
+          description: 'Pipelines, automatización y modelos predictivos',
         },
       },
       scrollCue: 'Desliza',
@@ -164,7 +164,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       manifesto:
         'Diseño y construyo software escalable, automatizaciones y pipelines de datos que convierten operaciones complejas en decisiones claras y medibles.',
       caption:
-        'Uniendo arquitectura fullstack con rigor analítico para resolver problemas reales en producción.',
+        'Uniendo arquitectura fullstack con rigor analítico para resolver problemas y traducir los hallazgos a información fácil de entender.',
     },
     experience: {
       eyebrow: 'Experiencia Profesional',
@@ -201,14 +201,14 @@ export const translations: Record<Language, TranslationDictionary> = {
       workflowInstruction: 'Selecciona cada fase para inspeccionar el flujo técnico',
       workflowFrontend: 'Frontend',
       workflowBackend: 'Backend & Servidor',
-      metaTeaserLabel: 'Próxima sección técnica',
-      metaTeaserTitle: 'Desglose interactivo en construcción',
+      metaTeaserLabel: 'Sección técnica',
+      metaTeaserTitle: 'Desglose interactivo',
       metaTeaserBody:
-        'El análisis completo de arquitectura, sincronización Lenis + GSAP, iluminación procedural de Three.js y métricas de rendimiento se desplegará en la sección "Bajo el Capó".',
-      metaTeaserCta: 'Ir a Bajo el Capó',
+        'El análisis completo de arquitectura, sincronización Lenis + GSAP, iluminación procedural de Three.js y métricas de rendimiento se desplegará en la sección "¿Qué estoy viendo?.',
+      metaTeaserCta: '¿Qué estoy viendo?',
     },
     underTheHood: {
-      eyebrow: 'Bajo el Capó',
+      eyebrow: '¿Qué estoy viendo?',
       heading: 'Este portafolio, diseccionado como sistema.',
       subtitle:
         'Telemetría en tiempo real y laboratorio interactivo con la ingeniería detrás de las animaciones, el 3D y el rendimiento a 60 FPS.',
@@ -258,7 +258,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         home: 'Home',
         about: 'About',
         work: 'Work',
-        underTheHood: 'Under the Hood',
+        underTheHood: 'What am I looking at?',
         contact: 'Contact',
       },
       switchToLight: 'Switch to light mode',
@@ -274,7 +274,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       disciplines: {
         software: {
           title: 'Software Engineer',
-          description: 'Fullstack systems, mobile apps & scalable APIs',
+          description: 'Fullstack systems, mobile apps & system design',
         },
         data: {
           title: 'Data & Operations Analyst',
@@ -288,7 +288,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       manifesto:
         'I design and build scalable software, automation, and data pipelines that turn complex operations into clear, measurable business decisions.',
       caption:
-        'Bridging fullstack architecture with analytical rigor to solve real-world production challenges.',
+        'Bridging fullstack architecture with analytical rigor to solve production challenges and translate the data into easy to understand information.',
     },
     experience: {
       eyebrow: 'Professional Experience',
@@ -328,11 +328,11 @@ export const translations: Record<Language, TranslationDictionary> = {
       metaTeaserLabel: 'Upcoming technical deep-dive',
       metaTeaserTitle: 'Interactive breakdown coming next',
       metaTeaserBody:
-        'The complete breakdown of architecture, Lenis + GSAP ticker sync, procedural Three.js lighting, and frame-rate budgets lives in the "Under the Hood" section.',
-      metaTeaserCta: 'Jump to Under the Hood',
+        'The complete breakdown of architecture, Lenis + GSAP ticker sync, procedural Three.js lighting, and frame-rate budgets lives in the "What am I looking at?" section.',
+      metaTeaserCta: 'Jump to "What am I looking at?"',
     },
     underTheHood: {
-      eyebrow: 'Under the Hood',
+      eyebrow: 'What am I looking at?',
       heading: 'This portfolio, dissected as an engineering system.',
       subtitle:
         'Live runtime telemetry and an interactive lab breaking down the motion math, WebGL sculpture, and 60 FPS architecture powering this site.',

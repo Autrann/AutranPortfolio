@@ -101,7 +101,6 @@ export interface ContactProfile {
   location: string
   githubUrl: string
   linkedinUrl: string
-  /** Coloca tu PDF en public/CV_Luis_Autran.pdf o cambia esta ruta aquí */
   cvPath: string
 }
 
@@ -129,14 +128,14 @@ export const EXPERIENCE_DATA: readonly ExperienceEntry[] = [
     },
     location: 'San Luis Potosí, MX',
     focus: {
-      es: 'Integridad de datos y flujo estratégico junto a un equipo nacional de analistas y 7 bases regionales de supervisión en México.',
-      en: 'Data integrity and strategic operational flow alongside a national analyst team and 7 regional supervision bases across Mexico.',
+      es: 'Supervisor de la integridad de datos coordinado junto a un equipo nacional de analistas y 7 bases regionales de supervisión en México.',
+      en: 'Supervisor of the Data integrity and strategic operational flow alongside a national analyst team and 7 regional supervision bases across Mexico.',
     },
     highlights: {
       es: [
         'Diseño de un algoritmo de proximidad espacial y probabilidad cruzando telemetría de abordaje y boletaje, detectando fugas físicas y recuperando $800 – $1,600 MXN por viaje.',
         'Automatización de extracción masiva de reportes de campo (PDF/Excel) con Python y SQL.',
-        'Dashboards ejecutivos en Power BI, Tableau y Excel para dirección.',
+        'Dashboards ejecutivos en Power BI, Tableau y Excel para la toma de decisiones.',
       ],
       en: [
         'Designed a spatial-proximity and probability algorithm cross-referencing boarding telemetry with ticketing data, detecting physical revenue leakage and recovering $800 – $1,600 MXN per trip.',
@@ -159,8 +158,8 @@ export const EXPERIENCE_DATA: readonly ExperienceEntry[] = [
     },
     location: 'San Luis Potosí, MX',
     focus: {
-      es: 'Desarrollo y mantenimiento de sistemas web en producción sobre Ubuntu Server.',
-      en: 'Development and maintenance of production web systems running on Ubuntu Server.',
+      es: 'Desarrollo y mantenimiento de sistemas web en producción manejados con VMware y Ubuntu Server.',
+      en: 'Development and maintenance of production web systems running on VMware and Ubuntu Server.',
     },
     highlights: {
       es: [
@@ -429,12 +428,12 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
     year: '2025',
     description: {
-      es: 'Aplicación móvil de finanzas personales con gestión de usuarios, consumo de APIs y base de datos.',
-      en: 'Personal finance mobile application with user management, REST API consumption, and database persistence.',
+      es: 'Aplicación móvil de finanzas personales para niños y adolescentes. Con manejo y gestión de usuarios, consumo de APIs y base de datos.',
+      en: 'Personal finance mobile application for kids and teenagers. With user management, REST API consumption, and database persistence.',
     },
     problem: {
-      es: 'Muchas apps de gastos personales saturan al usuario con menús complejos, provocando abandono en los primeros días.',
-      en: 'Many personal finance apps overwhelm users with complex menus, leading to drop-off within the first few days.',
+      es: 'En las escuelas no se le enseña sobre salud financiera a los niños ni a los adolescentes',
+      en: 'Kids and teenagers are not getting involved in the healthy financial life in schools.',
     },
     solution: {
       es: 'Experiencia móvil fluida en Flutter centrada en registro rápido de ingresos y egresos, cuentas sincronizadas mediante APIs REST y visualización clara de presupuestos.',
@@ -476,11 +475,12 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
     tools: ['React Native', 'TypeScript', 'Database', 'Push Notifications'],
     demoType: 'gallery',
-    /** Agrega o quita rutas aquí y el visor de GoFit se actualiza automáticamente */
     images: [
-      '/projects/gofitSS1.jpg',
-      '/projects/gofitSS2.jpg',
-      '/projects/gofitSS3.jpg',
+      '/projects/gofitSS1.jpeg',
+      '/projects/gofitSS2.jpeg',
+      '/projects/gofitSS3.jpeg',
+      '/projects/gofitSS4.jpeg',
+      '/projects/gofitSS5.jpeg',
     ],
     previewImage: '/projects/gofitSS1.jpg',
     previewSurface: '#1D1A18',
@@ -492,8 +492,8 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
   {
     id: 'meta-portfolio',
     title: {
-      es: 'Este Portafolio — Under the Hood',
-      en: 'This Portfolio — Under the Hood',
+      es: 'Este Portafolio',
+      en: 'This Portfolio',
     },
     role: {
       es: 'Creative Development / Interactive Web',
@@ -505,12 +505,12 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
       en: 'Technical case study on the architecture, GSAP choreography, Three.js sculpture, and performance of this very site.',
     },
     problem: {
-      es: 'Combinar WebGL en tiempo real, smooth scroll con Lenis y animaciones complejas manteniendo 60 FPS, accesibilidad y estética editorial suiza en móvil y desktop.',
-      en: 'Combining real-time WebGL, Lenis smooth scroll, and complex choreography while preserving 60 FPS, accessibility, and Swiss editorial restraint across mobile and desktop.',
+      es: 'Actualizar mi portafolio :)',
+      en: 'Give my portfolio an update :)',
     },
     solution: {
-      es: 'Sistema modular en React + TypeScript con GSAP ScrollTrigger sincronizado al ticker de Lenis, escultura 3D reactiva al tema y variables CSS nativas sin flash de hidratación.',
-      en: 'Modular React + TypeScript architecture syncing GSAP ScrollTrigger to the Lenis ticker, theme-reactive 3D sculpture, and zero-FOUC native CSS theme tokens.',
+      es: 'Sistema modular en React + TypeScript con GSAP ScrollTrigger sincronizado al ticker de Lenis, escultura 3D reactiva al tema y variables CSS nativas.',
+      en: 'Modular React + TypeScript architecture syncing GSAP ScrollTrigger to the Lenis ticker, theme-reactive 3D sculpture, and native CSS theme tokens.',
     },
     tools: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Lenis'],
     demoType: 'meta',
@@ -636,6 +636,6 @@ export const CONTACT_DATA: ContactProfile = {
   email: 'luis.autran@hotmail.com',
   location: 'San Luis Potosí, MX',
   githubUrl: 'https://github.com/Autrann',
-  linkedinUrl: 'https://www.linkedin.com/in/luis-autran',
-  cvPath: '/CV_Luis_Autran.pdf',
+  linkedinUrl: 'https://www.linkedin.com/in/luisautran/',
+  cvPath: '/CV.pdf',
 }

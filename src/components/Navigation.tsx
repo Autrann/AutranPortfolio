@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 import gsap from 'gsap'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, ScanLine, Sun } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useTheme } from '../context/ThemeContext'
+import { useXRay } from '../context/XRayContext'
 import { Magnetic } from './Magnetic'
 
 interface NavItemConfig {
@@ -32,6 +33,7 @@ export function Navigation({
 }: NavigationProps) {
   const { language, setLanguage, toggleLanguage, t } = useLanguage()
   const { isDark, toggleTheme } = useTheme()
+  const { isXRay, toggleXRay } = useXRay()
 
   const rootRef = useRef<HTMLDivElement | null>(null)
   const backdropRef = useRef<HTMLDivElement | null>(null)
@@ -556,7 +558,21 @@ export function Navigation({
 
             <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-[#F2F2EE]/45 uppercase">
               <span>Luis Autran</span>
-              <span>Portfolio &apos;27</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isXRay}
+                tabIndex={isOpen ? 0 : -1}
+                onClick={toggleXRay}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] tracking-[0.12em] transition-colors duration-300 ${
+                  isXRay
+                    ? 'border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]'
+                    : 'border-[#F2F2EE]/15 text-[#F2F2EE]/60 hover:border-[var(--accent)] hover:text-[#F2F2EE]'
+                }`}
+              >
+                <ScanLine className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
+                <span>{t.xray.toggleLabel}</span>
+              </button>
             </div>
           </div>
         </div>

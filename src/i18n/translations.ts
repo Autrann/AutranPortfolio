@@ -118,6 +118,13 @@ export interface TranslationDictionary {
     localTimeLabel: string
     backToTop: string
   }
+  xray: {
+    toggleLabel: string
+    exitButton: string
+    bezierActive: string
+    scrollLabel: string
+    inspectingLabel: string
+  }
 }
 
 export const translations: Record<Language, TranslationDictionary> = {
@@ -244,6 +251,13 @@ export const translations: Record<Language, TranslationDictionary> = {
       localTimeLabel: 'Hora local',
       backToTop: 'Volver arriba',
     },
+    xray: {
+      toggleLabel: 'Modo X-Ray',
+      exitButton: 'SALIR X-RAY',
+      bezierActive: 'Cuerda Bézier',
+      scrollLabel: 'Scroll',
+      inspectingLabel: 'Inspector',
+    },
   },
   en: {
     nav: {
@@ -367,6 +381,13 @@ export const translations: Record<Language, TranslationDictionary> = {
       socialsLabel: 'Socials',
       localTimeLabel: 'Local time',
       backToTop: 'Back to top',
+    },
+    xray: {
+      toggleLabel: 'X-Ray Mode',
+      exitButton: 'EXIT X-RAY',
+      bezierActive: 'Bézier String',
+      scrollLabel: 'Scroll',
+      inspectingLabel: 'Inspect',
     },
   },
 }

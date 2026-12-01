@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowRight, Moon, ScanLine, Sun } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { useTheme } from '../context/ThemeContext'
+import { useXRay } from '../context/XRayContext'
 import { ARCHITECTURE_MODULES, localize } from '../data/portfolioData'
 import type { ArchitectureModuleId } from '../data/portfolioData'
 import { Magnetic } from './Magnetic'
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger)
 export function UnderTheHood() {
   const { language, t } = useLanguage()
   const { isDark, toggleTheme } = useTheme()
+  const { isXRay, toggleXRay } = useXRay()
 
   const sectionRef = useRef<HTMLElement | null>(null)
   const telemetryRef = useRef<HTMLDivElement | null>(null)
@@ -24,7 +26,6 @@ export function UnderTheHood() {
     height: typeof window !== 'undefined' ? window.innerHeight : 900,
   }))
   const [scrollVelocity, setScrollVelocity] = useState(0)
-  const [xrayMode, setXrayMode] = useState(false)
   const [activeModuleId, setActiveModuleId] =
     useState<ArchitectureModuleId>('curtain')
   const [curveAmount, setCurveAmount] = useState(68)
@@ -196,21 +197,12 @@ export function UnderTheHood() {
     <section
       ref={sectionRef}
       id="under-the-hood"
-      data-xray={xrayMode ? 'true' : 'false'}
       aria-labelledby="under-the-hood-heading"
       className="relative w-full border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/55 px-5 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-28 lg:px-14 lg:py-32"
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">
         {/* Section header */}
-        <div
-          data-xray-box
-          className="relative flex flex-col gap-4 lg:max-w-3xl"
-        >
-          {xrayMode && (
-            <span className="pointer-events-none absolute -top-5 left-0 font-mono text-[10px] tracking-[0.12em] text-[var(--accent)] uppercase">
-              &lt;Header · max-w-3xl&gt;
-            </span>
-          )}
+        <div className="relative flex flex-col gap-4 lg:max-w-3xl">
           <p className="font-mono text-xs tracking-[0.18em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
             {t.underTheHood.eyebrow}
           </p>
@@ -229,15 +221,8 @@ export function UnderTheHood() {
         <div className="[perspective:1000px]">
           <div
             ref={telemetryRef}
-            data-xray-box
             className="relative grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--border-color)] will-change-transform lg:grid-cols-4"
           >
-            {xrayMode && (
-              <span className="pointer-events-none absolute top-1.5 right-2.5 z-10 font-mono text-[9px] tracking-[0.12em] text-[var(--accent)] uppercase">
-                TelemetryBar · RAF
-              </span>
-            )}
-
             {/* FPS */}
             <div className="flex flex-col justify-between gap-2 bg-[var(--surface-layer-1)] px-4 py-4 sm:px-6 sm:py-5">
               <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
@@ -286,12 +271,12 @@ export function UnderTheHood() {
                 </span>
                 <span
                   className={`font-mono text-xs uppercase ${
-                    xrayMode
+                    isXRay
                       ? 'text-[var(--accent)]'
                       : 'text-[var(--text-primary)]'
                   }`}
                 >
-                  {xrayMode
+                  {isXRay
                     ? t.underTheHood.xrayActive
                     : t.underTheHood.xrayInactive}
                 </span>
@@ -301,11 +286,11 @@ export function UnderTheHood() {
                 <button
                   type="button"
                   role="switch"
-                  aria-checked={xrayMode}
+                  aria-checked={isXRay}
                   aria-label={`${t.underTheHood.xrayLabel} blueprint mode`}
-                  onClick={() => setXrayMode((prev) => !prev)}
+                  onClick={toggleXRay}
                   className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] ${
-                    xrayMode
+                    isXRay
                       ? 'border-[var(--accent)] bg-[var(--accent)] text-[#F2F2EE]'
                       : 'border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                   }`}
@@ -322,15 +307,7 @@ export function UnderTheHood() {
         </div>
 
         {/* Interactive Architecture Lab */}
-        <div
-          data-xray-box
-          className="relative flex flex-col gap-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-layer-1)] p-5 transition-colors duration-500 sm:p-8 lg:p-10"
-        >
-          {xrayMode && (
-            <span className="pointer-events-none absolute top-2 right-3 font-mono text-[9px] tracking-[0.12em] text-[var(--accent)] uppercase">
-              ArchitectureLab · {activeModule.id}
-            </span>
-          )}
+        <div className="relative flex flex-col gap-6 rounded-2xl border border-[var(--border-color)] bg-[var(--surface-layer-1)] p-5 transition-colors duration-500 sm:p-8 lg:p-10">
 
           <div className="flex flex-col gap-4 border-b border-[var(--border-color)] pb-5">
             <p className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
@@ -377,12 +354,7 @@ export function UnderTheHood() {
             className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
           >
             {/* Technical explanation */}
-            <div data-xray-box className="relative space-y-5 lg:col-span-6">
-              {xrayMode && (
-                <span className="pointer-events-none absolute -top-4 left-0 font-mono text-[9px] text-[var(--accent)] uppercase">
-                  col-span-6 · Spec
-                </span>
-              )}
+            <div className="relative space-y-5 lg:col-span-6">
               <p className="text-base leading-relaxed font-medium text-[var(--text-primary)] sm:text-lg">
                 {localize(activeModule.summary, language)}
               </p>
@@ -408,15 +380,7 @@ export function UnderTheHood() {
             </div>
 
             {/* Interactive sandbox panel */}
-            <div
-              data-xray-box
-              className="relative rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-5 sm:p-6 lg:col-span-6"
-            >
-              {xrayMode && (
-                <span className="pointer-events-none absolute top-2 right-3 font-mono text-[9px] text-[var(--accent)] uppercase">
-                  Sandbox · Live
-                </span>
-              )}
+            <div className="relative rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] p-5 sm:p-6 lg:col-span-6">
 
               {/* 1. Curtain Morphing SVG Bézier Scrubber */}
               {activeModuleId === 'curtain' && (

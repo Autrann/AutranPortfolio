@@ -1,11 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowRight, Moon, ScanLine, Sun } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Moon, ScanLine, Sun } from 'lucide-react'
+
+function GitHubIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z" />
+    </svg>
+  )
+}
 import { useLanguage } from '../context/LanguageContext'
 import { useTheme } from '../context/ThemeContext'
 import { useXRay } from '../context/XRayContext'
-import { ARCHITECTURE_MODULES, localize } from '../data/portfolioData'
+import {
+  ARCHITECTURE_MODULES,
+  PORTFOLIO_REPO_URL,
+  localize,
+} from '../data/portfolioData'
 import type { ArchitectureModuleId } from '../data/portfolioData'
 import { Magnetic } from './Magnetic'
 
@@ -203,19 +220,34 @@ export function UnderTheHood() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">
         {/* Section header */}
-        <div className="relative flex flex-col gap-4 lg:max-w-3xl">
-          <p className="font-mono text-xs tracking-[0.18em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
-            {t.underTheHood.eyebrow}
-          </p>
-          <h2
-            id="under-the-hood-heading"
-            className="text-[clamp(1.85rem,4vw,3.35rem)] leading-[1.06] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500"
-          >
-            {t.underTheHood.heading}
-          </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] transition-colors duration-500 sm:text-base">
-            {t.underTheHood.subtitle}
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative flex flex-col gap-4 lg:max-w-3xl">
+            <p className="font-mono text-xs tracking-[0.18em] text-[var(--text-secondary)] uppercase transition-colors duration-500">
+              {t.underTheHood.eyebrow}
+            </p>
+            <h2
+              id="under-the-hood-heading"
+              className="text-[clamp(1.85rem,4vw,3.35rem)] leading-[1.06] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500"
+            >
+              {t.underTheHood.heading}
+            </h2>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] transition-colors duration-500 sm:text-base">
+              {t.underTheHood.subtitle}
+            </p>
+          </div>
+
+          <Magnetic strength={0.2}>
+            <a
+              href={PORTFOLIO_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--surface-layer-1)] px-4 py-2.5 font-mono text-xs tracking-[0.12em] text-[var(--text-primary)] uppercase transition-colors duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            >
+              <GitHubIcon className="h-3.5 w-3.5" />
+              <span>{t.projects.viewGithub}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+            </a>
+          </Magnetic>
         </div>
 
         {/* Live Telemetry Bar */}

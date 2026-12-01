@@ -66,6 +66,10 @@ export interface ProjectEntry {
   liveUrl?: string
   /** URL del prototipo interactivo de Figma (si aplica) */
   figmaUrl?: string
+  /** URL del repositorio en GitHub (si el código es público) */
+  githubUrl?: string
+  /** Marca el proyecto como código privado/confidencial institucional */
+  isConfidential?: boolean
   /** Rutas de capturas dentro de public/ (ej. '/projects/gofitSS1.jpg') */
   images?: readonly string[]
   /** Imagen principal de preview (usada en mobile y fallback visual si no existe aún) */
@@ -331,6 +335,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     demoType: 'workflow',
     liveUrl:
       'https://servicios.ing.uaslp.mx/gtm/projects/constancias/views/login.php',
+    isConfidential: true,
     previewImage: '/projects/uaslpPreview.jpg',
     previewSurface: '#17191E',
     previewMeta: {
@@ -443,6 +448,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     demoType: 'figma',
     figmaUrl:
       'https://www.figma.com/proto/yiUZuEBQ16H5hMqLWgCjdx/PennyPal?node-id=4-19&t=I99KydMoaX4if3Ex-1&starting-point-node-id=4%3A19',
+    githubUrl: 'https://github.com/Autrann/_PennyPal',
     previewImage: '/projects/pennypalPreview.jpg',
     previewSurface: '#181D1A',
     previewMeta: {
@@ -475,6 +481,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
     tools: ['React Native', 'TypeScript', 'Database', 'Push Notifications'],
     demoType: 'gallery',
+    githubUrl: 'https://github.com/Autrann/GoFit_App',
     images: [
       '/projects/gofitSS1.jpeg',
       '/projects/gofitSS2.jpeg',
@@ -514,6 +521,7 @@ export const PROJECTS_DATA: readonly ProjectEntry[] = [
     },
     tools: ['React', 'TypeScript', 'GSAP', 'Three.js', 'Lenis'],
     demoType: 'meta',
+    githubUrl: 'https://github.com/Autrann/AutranPortfolio',
     previewImage: '/projects/portfolioPreview.jpg',
     previewSurface: '#141416',
     previewMeta: {
@@ -639,3 +647,5 @@ export const CONTACT_DATA: ContactProfile = {
   linkedinUrl: 'https://www.linkedin.com/in/luisautran/',
   cvPath: '/CV.pdf',
 }
+
+export const PORTFOLIO_REPO_URL = 'https://github.com/Autrann/AutranPortfolio'

@@ -64,6 +64,8 @@ export interface TranslationDictionary {
     closeModal: string
     visitLive: string
     openFigma: string
+    viewGithub: string
+    confidentialCode: string
     problemLabel: string
     solutionLabel: string
     stackLabel: string
@@ -194,6 +196,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeModal: 'Cerrar visor de proyecto',
       visitLive: 'Abrir sistema en vivo',
       openFigma: 'Abrir en Figma',
+      viewGithub: 'Ver código en GitHub',
+      confidentialCode: 'Código confidencial (Institucional)',
       problemLabel: 'Reto',
       solutionLabel: 'Solución',
       stackLabel: 'Tecnologías',
@@ -325,6 +329,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       closeModal: 'Close project viewer',
       visitLive: 'Open live system',
       openFigma: 'Open in Figma',
+      viewGithub: 'View on GitHub',
+      confidentialCode: 'Confidential Code (Institutional)',
       problemLabel: 'Challenge',
       solutionLabel: 'Solution',
       stackLabel: 'Technologies',

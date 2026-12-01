@@ -352,6 +352,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
       ref={sectionRef}
       id="work"
       aria-labelledby="work-heading"
+      data-xray="<ProjectsShowcase /> • Floating Preview / 3D Mobile"
       className="relative w-full border-t border-[var(--border-color)] bg-transparent px-5 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-28 lg:px-14 lg:py-36"
     >
       <div className="mx-auto w-full max-w-6xl">

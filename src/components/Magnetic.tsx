@@ -71,6 +71,7 @@ export function Magnetic({
   return (
     <div
       ref={magneticRef}
+      data-xray-hitbox="Magnetic • GSAP quickTo"
       className={`inline-block will-change-transform ${className}`.trim()}
     >
       {children}

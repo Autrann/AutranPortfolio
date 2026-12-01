@@ -82,7 +82,8 @@ export function ExperienceStack() {
       ref={sectionRef}
       id="experience"
       aria-labelledby="experience-heading"
-      className="w-full border-t border-[var(--border-color)] bg-transparent px-4 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-8 sm:py-28 lg:px-14 lg:py-36"
+      data-xray="<ExperienceStack /> • Sticky 3D Stack"
+      className="relative w-full border-t border-[var(--border-color)] bg-transparent px-4 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-8 sm:py-28 lg:px-14 lg:py-36"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Section header */}
@@ -119,7 +120,8 @@ export function ExperienceStack() {
                   ref={(el) => {
                     cardRefs.current[index] = el
                   }}
-                  className={`flex w-full flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] p-5 transition-colors duration-500 will-change-transform sm:gap-5 sm:rounded-3xl sm:p-8 lg:max-h-[82svh] lg:min-h-[56svh] lg:gap-4 lg:px-11 lg:py-8 ${bgClass}`}
+                  data-xray="Panel • Scale/Depth Scrub"
+                  className={`relative flex w-full flex-col justify-between gap-4 rounded-2xl border border-[var(--border-color)] p-5 transition-colors duration-500 will-change-transform sm:gap-5 sm:rounded-3xl sm:p-8 lg:max-h-[82svh] lg:min-h-[56svh] lg:gap-4 lg:px-11 lg:py-8 ${bgClass}`}
                 >
                   {/* Top metadata & role header */}
                   <div className="space-y-2.5 lg:space-y-3">

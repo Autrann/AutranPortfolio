@@ -150,6 +150,7 @@ export function Hero({ ready }: HeroProps) {
       ref={sectionRef}
       id="home"
       aria-label={t.hero.sectionLabel}
+      data-xray="<Hero /> • Kinetic Typography"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
     >
       {/* Interactive Three.js sculpture layer */}

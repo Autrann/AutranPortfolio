@@ -210,6 +210,7 @@ export function HeroCanvas() {
 
   return (
     <div
+      data-xray="<HeroCanvas /> • Three.js R3F • WebGL"
       className="absolute inset-0 z-0 h-full w-full overflow-hidden"
       aria-hidden="true"
     >

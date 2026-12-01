@@ -198,6 +198,7 @@ export function UnderTheHood() {
       ref={sectionRef}
       id="under-the-hood"
       aria-labelledby="under-the-hood-heading"
+      data-xray="<UnderTheHood /> • Telemetry Lab"
       className="relative w-full border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/55 px-5 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-28 lg:px-14 lg:py-32"
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">

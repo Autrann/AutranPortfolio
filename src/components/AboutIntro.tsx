@@ -100,6 +100,7 @@ export function AboutIntro() {
       ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
+      data-xray="<AboutIntro /> • ScrollTrigger Scrub"
       className="relative w-full bg-transparent px-5 py-24 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-32 lg:px-14 lg:py-44"
     >
       {/* Scroll-drawn hairline divider */}

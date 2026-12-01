@@ -296,6 +296,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
       ref={footerRef}
       id="contact"
       aria-labelledby="contact-heading"
+      data-xray="<ContactFooter /> • SVG Morph + RollLink"
       className="relative w-full overflow-x-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
     >
       {/* 1. Scroll-linked SVG curtain curve transition (echo of Preloader) */}

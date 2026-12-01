@@ -104,7 +104,8 @@ export function TechStack() {
       ref={sectionRef}
       id="tech-stack"
       aria-labelledby="stack-heading"
-      className="w-full overflow-x-hidden border-t border-[var(--border-color)] bg-transparent px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-20 lg:px-14 lg:py-24"
+      data-xray="<TechStack /> • Data-Driven Grid"
+      className="relative w-full overflow-x-hidden border-t border-[var(--border-color)] bg-transparent px-5 py-16 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-20 lg:px-14 lg:py-24"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Compact section header */}

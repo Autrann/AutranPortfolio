@@ -6,6 +6,7 @@ import { ContactFooter } from './components/ContactFooter'
 import { Education } from './components/Education'
 import { ExperienceStack } from './components/ExperienceStack'
 import { Hero } from './components/Hero'
+import { HeroCanvas } from './components/HeroCanvas'
 import { Navigation } from './components/Navigation'
 import { Preloader } from './components/Preloader'
 import { ProjectsShowcase } from './components/ProjectsShowcase'
@@ -93,6 +94,11 @@ export default function App() {
     <>
       <AmbientBackground />
 
+      <HeroCanvas
+        onNavigate={handleNavigate}
+        disabled={isPreloading || isMenuOpen || activeProject !== null}
+      />
+
       {isPreloading && <Preloader onComplete={handlePreloaderComplete} />}
 
       <Navigation
@@ -101,15 +107,18 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main className="relative z-10 w-full bg-transparent text-[var(--text-primary)] transition-colors duration-500">
-        <Hero ready={!isPreloading} onNavigate={handleNavigate} />
-        <AboutIntro />
-        <ExperienceStack />
-        <TechStack />
-        <Education />
-        <ProjectsShowcase onSelectProject={setActiveProject} />
-        <UnderTheHood />
-        <ContactFooter onBackToTop={handleBackToTop} />
+      <main className="pointer-events-none relative z-20 w-full bg-transparent text-[var(--text-primary)] transition-colors duration-500">
+        <Hero ready={!isPreloading} />
+
+        <div className="pointer-events-auto relative z-20">
+          <AboutIntro />
+          <ExperienceStack />
+          <TechStack />
+          <Education />
+          <ProjectsShowcase onSelectProject={setActiveProject} />
+          <UnderTheHood />
+          <ContactFooter onBackToTop={handleBackToTop} />
+        </div>
       </main>
 
       {activeProject && (

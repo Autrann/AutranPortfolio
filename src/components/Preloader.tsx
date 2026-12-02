@@ -144,7 +144,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
-      className="fixed inset-0 z-50 flex h-[100svh] w-screen items-center justify-center will-change-transform"
+      className="fixed inset-0 z-[80] flex h-[100svh] w-screen items-center justify-center will-change-transform"
     >
       {/* Liquid curved curtain backdrop */}
       <svg

@@ -3,13 +3,11 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '../context/LanguageContext'
 import { useNavMorph } from '../context/NavMorphContext'
-import { HeroCanvas } from './HeroCanvas'
 
 gsap.registerPlugin(ScrollTrigger)
 
 interface HeroProps {
   ready: boolean
-  onNavigate?: (href: string) => void
 }
 
 function formatSlpTime(date: Date): string {
@@ -22,7 +20,7 @@ function formatSlpTime(date: Date): string {
   }).format(date)
 }
 
-export function Hero({ ready, onNavigate }: HeroProps) {
+export function Hero({ ready }: HeroProps) {
   const { t } = useLanguage()
   const { morphProgress, setMenuCondensed, isDrawerOpenRef } = useNavMorph()
 
@@ -189,12 +187,9 @@ export function Hero({ ready, onNavigate }: HeroProps) {
       id="home"
       aria-label={t.hero.sectionLabel}
       data-xray="<Hero /> • Kinetic Typography"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
+      className="pointer-events-none relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-transparent text-[var(--text-primary)] transition-colors duration-500"
     >
-      {/* Interactive Three.js 5-sphere orbital navigation layer */}
-      <HeroCanvas onNavigate={onNavigate} />
-
-      {/* Editorial foreground content (pointer-events-none so 3D remains interactive) */}
+      {/* Editorial foreground content (pointer-events-none so 3D spheres remain clickable) */}
       <div className="pointer-events-none relative z-10 flex min-h-[100svh] w-full flex-col justify-between px-5 pt-24 pb-8 sm:px-10 sm:pt-28 sm:pb-10 lg:px-14">
         {/* Top metadata bar */}
         <div

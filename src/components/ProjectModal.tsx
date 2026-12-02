@@ -557,10 +557,10 @@ export function ProjectModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 h-[100dvh] w-full bg-[var(--bg-primary)] text-[var(--text-primary)] will-change-[clip-path]"
+      className="fixed inset-0 z-[60] h-[100dvh] w-full bg-[var(--bg-primary)] text-[var(--text-primary)] will-change-[clip-path]"
     >
       {/* Fixed magnetic close button */}
-      <div className="fixed top-[calc(1.25rem+env(safe-area-inset-top))] right-5 z-50 sm:top-7 sm:right-8">
+      <div className="fixed top-[calc(1.25rem+env(safe-area-inset-top))] right-5 z-[60] sm:top-7 sm:right-8">
         <Magnetic strength={0.35}>
           <button
             type="button"

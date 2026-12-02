@@ -153,7 +153,7 @@ export function XRayHUD() {
       ref={hudRef}
       role="status"
       aria-label="X-Ray Engineering Inspector HUD"
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-[60] w-[min(94vw,760px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--accent)] bg-[#0D0D0F]/92 font-mono text-[11px] text-[#F2F2EE] shadow-2xl backdrop-blur-md"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-[70] w-[min(94vw,760px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-[var(--accent)] bg-[#0D0D0F]/92 font-mono text-[11px] text-[#F2F2EE] shadow-2xl backdrop-blur-md"
     >
       {/* Desktop-only live hover inspector line */}
       {inspected && (

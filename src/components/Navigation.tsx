@@ -338,7 +338,7 @@ export function Navigation({
   return (
     <div ref={rootRef}>
       {/* Top-left minimalist editorial signature */}
-      <header className="pointer-events-none fixed top-0 left-0 z-30 flex w-full items-center justify-between px-5 py-6 sm:px-10 sm:py-8">
+      <header className="pointer-events-none fixed top-0 left-0 z-40 flex w-full items-center justify-between px-5 py-6 sm:px-10 sm:py-8">
         <Magnetic strength={0.22} className="pointer-events-auto">
           <a
             href="#home"
@@ -367,11 +367,11 @@ export function Navigation({
       </header>
 
       {/* Top-right floating controls (desktop discreet toggles + circular magnetic menu button) */}
-      <div className="fixed top-5 right-5 z-40 flex items-center gap-4 sm:top-7 sm:right-8">
+      <div className="pointer-events-none fixed top-5 right-5 z-50 flex items-center gap-4 sm:top-7 sm:right-8">
         {/* Desktop-only discreet language & theme controls */}
         <div
           className={`hidden items-center gap-3 transition-opacity duration-300 md:flex ${
-            isOpen ? 'pointer-events-none opacity-0' : 'opacity-100'
+            isOpen ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'
           }`}
         >
           <Magnetic strength={0.2}>
@@ -490,7 +490,7 @@ export function Navigation({
         ref={backdropRef}
         onClick={closeMenu}
         aria-hidden="true"
-        className="fixed inset-0 z-30 bg-[#0D0D0F]/50 backdrop-blur-[2px]"
+        className="pointer-events-none fixed inset-0 z-40 bg-[#0D0D0F]/50 backdrop-blur-[2px]"
       />
 
       {/* Full-height right-side navigation panel with curved SVG left edge */}
@@ -501,7 +501,9 @@ export function Navigation({
         aria-modal={isOpen}
         aria-hidden={!isOpen}
         aria-label={t.nav.drawerLabel}
-        className="fixed top-0 right-0 z-30 h-[100dvh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)]"
+        className={`fixed top-0 right-0 z-40 h-[100dvh] w-[100vw] max-w-full bg-[#141416] text-[#F2F2EE] will-change-transform sm:w-[min(540px,85vw)] ${
+          isOpen ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
       >
         {/* Animated liquid curve on left edge */}
         <svg

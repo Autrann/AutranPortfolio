@@ -370,12 +370,17 @@ function OrbitalSpheresScene({
 
 interface HeroCanvasProps {
   onNavigate?: (href: string) => void
+  disabled?: boolean
 }
 
-export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
+export function HeroCanvas({
+  onNavigate,
+  disabled = false,
+}: HeroCanvasProps) {
   const { isDark } = useTheme()
   const { t } = useLanguage()
   const { isMenuCondensed } = useNavMorph()
+  const isInteractive = !isMenuCondensed && !disabled
 
   const labelRefs = useRef<Array<HTMLButtonElement | null>>([])
   const [hoveredId, setHoveredId] = useState<SphereId | null>(null)
@@ -410,14 +415,17 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
     }
   }, [])
 
-  // Manage pointer cursor on desktop hover
+  // Manage pointer cursor on desktop hover (always reset when non-interactive)
   useEffect(() => {
-    if (isMobile) return
+    if (isMobile || !isInteractive) {
+      document.body.style.cursor = ''
+      return
+    }
     document.body.style.cursor = hoveredId !== null ? 'pointer' : ''
     return () => {
       document.body.style.cursor = ''
     }
-  }, [hoveredId, isMobile])
+  }, [hoveredId, isMobile, isInteractive])
 
   const labels = useMemo<Record<SphereId, string>>(
     () => ({
@@ -433,13 +441,16 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
   return (
     <div
       data-xray="<HeroCanvas /> • 5 Orbital Nav Spheres • WebGL"
-      className={`fixed inset-0 z-20 h-[100svh] w-full overflow-hidden ${
-        isMenuCondensed ? 'pointer-events-none' : 'pointer-events-auto'
+      className={`fixed inset-0 z-10 h-[100svh] w-full overflow-hidden ${
+        isInteractive ? 'pointer-events-auto' : 'pointer-events-none'
       }`}
     >
       <Canvas
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{ position: [0, 0, 6.2], fov: 38 }}
+        style={{
+          pointerEvents: isInteractive ? 'auto' : 'none',
+        }}
         gl={{
           antialias: true,
           alpha: true,
@@ -503,7 +514,7 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
         {SPHERES.map((sphere, idx) => {
           const isHovered = hoveredId === sphere.id && !isMobile
           const isDimmed = hoveredId !== null && !isHovered && !isMobile
-          const isVisible = !labelsHidden && !isMenuCondensed
+          const isVisible = !labelsHidden && isInteractive
 
           return (
             <button

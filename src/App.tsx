@@ -102,7 +102,7 @@ export default function App() {
       />
 
       <main className="relative z-10 w-full bg-transparent text-[var(--text-primary)] transition-colors duration-500">
-        <Hero ready={!isPreloading} />
+        <Hero ready={!isPreloading} onNavigate={handleNavigate} />
         <AboutIntro />
         <ExperienceStack />
         <TechStack />

@@ -3,18 +3,20 @@ import type { MouseEvent as ReactMouseEvent } from 'react'
 import gsap from 'gsap'
 import { Moon, ScanLine, Sun } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import { useNavMorph } from '../context/NavMorphContext'
 import { useTheme } from '../context/ThemeContext'
 import { useXRay } from '../context/XRayContext'
 import { Magnetic } from './Magnetic'
 
 interface NavItemConfig {
-  id: 'home' | 'about' | 'work' | 'underTheHood' | 'contact'
+  id: 'home' | 'about' | 'experience' | 'work' | 'underTheHood' | 'contact'
   href: string
 }
 
 const NAV_ITEMS: readonly NavItemConfig[] = [
   { id: 'home', href: '#home' },
   { id: 'about', href: '#about' },
+  { id: 'experience', href: '#experience' },
   { id: 'work', href: '#work' },
   { id: 'underTheHood', href: '#under-the-hood' },
   { id: 'contact', href: '#contact' },
@@ -34,6 +36,7 @@ export function Navigation({
   const { language, setLanguage, toggleLanguage, t } = useLanguage()
   const { isDark, toggleTheme } = useTheme()
   const { isXRay, toggleXRay } = useXRay()
+  const { isMenuCondensed, menuButtonRef, isDrawerOpenRef } = useNavMorph()
 
   const rootRef = useRef<HTMLDivElement | null>(null)
   const backdropRef = useRef<HTMLDivElement | null>(null)
@@ -43,8 +46,66 @@ export function Navigation({
   const linkItemRefs = useRef<Array<HTMLLIElement | null>>([])
   const indicatorRef = useRef<HTMLSpanElement | null>(null)
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null)
+  const menuBtnAnimRef = useRef<HTMLDivElement | null>(null)
   const ctxRef = useRef<gsap.Context | null>(null)
   const hasMountedRef = useRef(false)
+  const hasButtonMountedRef = useRef(false)
+
+  const isButtonVisible = isMenuCondensed || isOpen
+
+  // Keep drawer state synced in shared ref so Hero ScrollTrigger never hides button while open
+  useEffect(() => {
+    isDrawerOpenRef.current = isOpen
+  }, [isOpen, isDrawerOpenRef])
+
+  // Elastic pop-in when 5 spheres finish condensing, brisk shrink when scrolling back to Hero
+  useEffect(() => {
+    const btnWrap = menuBtnAnimRef.current
+    if (!btnWrap) return
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    if (!hasButtonMountedRef.current) {
+      hasButtonMountedRef.current = true
+      gsap.set(btnWrap, {
+        scale: isButtonVisible ? 1 : 0,
+        opacity: isButtonVisible ? 1 : 0,
+      })
+      return
+    }
+
+    if (prefersReducedMotion) {
+      gsap.set(btnWrap, {
+        scale: isButtonVisible ? 1 : 0,
+        opacity: isButtonVisible ? 1 : 0,
+      })
+      return
+    }
+
+    if (isButtonVisible) {
+      gsap.fromTo(
+        btnWrap,
+        { scale: 0.35, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'elastic.out(1.2, 0.4)',
+          overwrite: 'auto',
+        },
+      )
+    } else {
+      gsap.to(btnWrap, {
+        scale: 0,
+        opacity: 0,
+        duration: 0.25,
+        ease: 'power2.in',
+        overwrite: 'auto',
+      })
+    }
+  }, [isButtonVisible])
 
   const [activeId, setActiveId] = useState<NavItemConfig['id']>(NAV_ITEMS[0].id)
   const [hoveredId, setHoveredId] = useState<NavItemConfig['id'] | null>(null)
@@ -360,54 +421,68 @@ export function Navigation({
           </Magnetic>
         </div>
 
-        {/* Floating circular magnetic menu trigger */}
-        <Magnetic strength={0.4}>
-          <button
-            ref={toggleButtonRef}
-            type="button"
-            onClick={() => onOpenChange(!isOpen)}
-            aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
-            aria-expanded={isOpen}
-            aria-controls="site-navigation-drawer"
-            className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:h-16 sm:w-16 ${
-              isOpen
-                ? 'border-[var(--accent)] bg-[var(--accent)]'
-                : isDark
-                  ? 'border-[#F2F2EE]/15 bg-[#F2F2EE] hover:border-[var(--accent)]'
-                  : 'border-[#111111]/10 bg-[#111111] hover:border-[var(--accent)]'
+        {/* Reserved circular slot where the 5 Hero spheres condense into the menu button */}
+        <div
+          ref={menuButtonRef}
+          className="relative flex h-14 w-14 shrink-0 items-center justify-center sm:h-16 sm:w-16"
+        >
+          <div
+            ref={menuBtnAnimRef}
+            className={`will-change-transform ${
+              isButtonVisible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
-            {/* Hover fill sweep */}
-            <span
-              className={`pointer-events-none absolute inset-0 rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-                isOpen ? 'scale-100' : 'scale-0 group-hover:scale-100'
-              }`}
-              aria-hidden="true"
-            />
+            <Magnetic strength={0.4}>
+              <button
+                ref={toggleButtonRef}
+                type="button"
+                tabIndex={isButtonVisible ? 0 : -1}
+                aria-hidden={!isButtonVisible}
+                onClick={() => onOpenChange(!isOpen)}
+                aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+                aria-expanded={isOpen}
+                aria-controls="site-navigation-drawer"
+                className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full border transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] sm:h-16 sm:w-16 ${
+                  isOpen
+                    ? 'border-[var(--accent)] bg-[var(--accent)]'
+                    : isDark
+                      ? 'border-[#F2F2EE]/15 bg-[#F2F2EE] hover:border-[var(--accent)]'
+                      : 'border-[#111111]/10 bg-[#111111] hover:border-[var(--accent)]'
+                }`}
+              >
+                {/* Hover fill sweep */}
+                <span
+                  className={`pointer-events-none absolute inset-0 rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                    isOpen ? 'scale-100' : 'scale-0 group-hover:scale-100'
+                  }`}
+                  aria-hidden="true"
+                />
 
-            {/* Minimalist 2-line hamburger -> X */}
-            <span className="relative z-10 flex h-4 w-5 flex-col items-center justify-center">
-              <span
-                className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-                  isOpen
-                    ? 'translate-y-[0.75px] rotate-45 bg-[#F2F2EE]'
-                    : isDark
-                      ? '-translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
-                      : '-translate-y-1 bg-[#F2F2EE]'
-                }`}
-              />
-              <span
-                className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-                  isOpen
-                    ? '-translate-y-[0.75px] -rotate-45 bg-[#F2F2EE]'
-                    : isDark
-                      ? 'translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
-                      : 'translate-y-1 bg-[#F2F2EE]'
-                }`}
-              />
-            </span>
-          </button>
-        </Magnetic>
+                {/* Minimalist 2-line hamburger -> X */}
+                <span className="relative z-10 flex h-4 w-5 flex-col items-center justify-center">
+                  <span
+                    className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                      isOpen
+                        ? 'translate-y-[0.75px] rotate-45 bg-[#F2F2EE]'
+                        : isDark
+                          ? '-translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
+                          : '-translate-y-1 bg-[#F2F2EE]'
+                    }`}
+                  />
+                  <span
+                    className={`block h-[1.5px] w-5 transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                      isOpen
+                        ? '-translate-y-[0.75px] -rotate-45 bg-[#F2F2EE]'
+                        : isDark
+                          ? 'translate-y-1 bg-[#111111] group-hover:bg-[#F2F2EE]'
+                          : 'translate-y-1 bg-[#F2F2EE]'
+                    }`}
+                  />
+                </span>
+              </button>
+            </Magnetic>
+          </div>
+        </div>
       </div>
 
       {/* Dimmed backdrop */}

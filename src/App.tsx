@@ -29,7 +29,7 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null)
 
-  const lenisRef = useSmoothScroll({
+  const { scrollToSection, scrollToTop } = useSmoothScroll({
     locked: isPreloading || isMenuOpen || activeProject !== null,
   })
 
@@ -56,46 +56,12 @@ export default function App() {
     setActiveProject(null)
   }, [])
 
-  const handleNavigate = useCallback(
-    (href: string) => {
-      if (!href.startsWith('#')) return
-      const target = document.querySelector<HTMLElement>(href)
-      if (!target) return
-
-      window.requestAnimationFrame(() => {
-        const lenis = lenisRef.current
-        if (lenis) {
-          lenis.start()
-          lenis.scrollTo(target, {
-            duration: 1.3,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          })
-        } else {
-          target.scrollIntoView({ behavior: 'auto' })
-        }
-      })
-    },
-    [lenisRef],
-  )
-
-  const handleBackToTop = useCallback(() => {
-    const lenis = lenisRef.current
-    if (lenis) {
-      lenis.scrollTo(0, {
-        duration: 1.4,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' })
-    }
-  }, [lenisRef])
-
   return (
     <>
       <AmbientBackground />
 
       <HeroCanvas
-        onNavigate={handleNavigate}
+        onNavigate={scrollToSection}
         disabled={isPreloading || isMenuOpen || activeProject !== null}
       />
 
@@ -104,7 +70,7 @@ export default function App() {
       <Navigation
         isOpen={isMenuOpen}
         onOpenChange={setIsMenuOpen}
-        onNavigate={handleNavigate}
+        onNavigate={scrollToSection}
       />
 
       <main className="pointer-events-none relative z-20 w-full bg-transparent text-[var(--text-primary)] transition-colors duration-500">
@@ -117,7 +83,7 @@ export default function App() {
           <Education />
           <ProjectsShowcase onSelectProject={setActiveProject} />
           <UnderTheHood />
-          <ContactFooter onBackToTop={handleBackToTop} />
+          <ContactFooter onBackToTop={scrollToTop} />
         </div>
       </main>
 
@@ -126,7 +92,7 @@ export default function App() {
           <ProjectModal
             project={activeProject}
             onClose={handleCloseProject}
-            onNavigateToSection={handleNavigate}
+            onNavigateToSection={scrollToSection}
           />
         </Suspense>
       )}

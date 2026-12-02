@@ -22,7 +22,7 @@ function formatSlpTime(date: Date): string {
 
 export function Hero({ ready }: HeroProps) {
   const { t } = useLanguage()
-  const { morphProgress, setMenuCondensed, isDrawerOpenRef } = useNavMorph()
+  const { condenseToMenu, expandToOrbit } = useNavMorph()
 
   const sectionRef = useRef<HTMLElement | null>(null)
   const titleLineRefs = useRef<Array<HTMLSpanElement | null>>([])
@@ -146,7 +146,7 @@ export function Hero({ ready }: HeroProps) {
     return () => ctx.revert()
   }, [ready])
 
-  // ScrollTrigger driving liquid condensation of the 5 spheres into the menu button
+  // Threshold-based ScrollTrigger (decoupled from scroll speed) driving fixed-duration condensation
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -155,31 +155,27 @@ export function Hero({ ready }: HeroProps) {
       '(prefers-reduced-motion: reduce)',
     ).matches
 
-    if (prefersReducedMotion) {
-      morphProgress.current = 1
-      setMenuCondensed(true)
-      return
+    if (prefersReducedMotion || window.scrollY > 100) {
+      condenseToMenu()
+      if (prefersReducedMotion) return
     }
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: section,
-        start: 'top top',
-        end: 'bottom 35%',
-        scrub: 0.5,
-        onUpdate: (self) => {
-          morphProgress.current = self.progress
-          if (self.progress >= 0.85) {
-            setMenuCondensed(true)
-          } else if (!isDrawerOpenRef.current) {
-            setMenuCondensed(false)
-          }
+        start: 'top+=80 top',
+        end: 'max',
+        onEnter: () => {
+          condenseToMenu()
+        },
+        onLeaveBack: () => {
+          expandToOrbit()
         },
       })
     }, section)
 
     return () => ctx.revert()
-  }, [morphProgress, setMenuCondensed, isDrawerOpenRef])
+  }, [condenseToMenu, expandToOrbit])
 
   return (
     <section

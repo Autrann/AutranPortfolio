@@ -175,8 +175,8 @@ function OrbitalSpheresScene({
       const labelEl = labelRefs.current?.[idx] ?? null
       if (!group || !mesh || !mat) return
 
-      // Hide spheres completely once condensed into the menu button (>= 0.85)
-      if (rawProgress >= 0.85) {
+      // Hide spheres completely once condensed into the menu button (>= 0.92)
+      if (rawProgress >= 0.92) {
         group.visible = false
         return
       }
@@ -202,10 +202,10 @@ function OrbitalSpheresScene({
         oy = Math.sin(angle) * ry + floatY
       }
 
-      // Staggered curved Bézier trajectory toward the top-right menu button (0 -> 0.85)
+      // Staggered curved Bézier trajectory toward the top-right menu button (0 -> 0.92)
       const localRaw = Math.max(
         0,
-        Math.min(1, (rawProgress - sphere.stagger) / (0.85 - sphere.stagger)),
+        Math.min(1, (rawProgress - sphere.stagger) / (0.92 - sphere.stagger)),
       )
       const t = easeInOutCubic(localRaw)
       const inv = 1 - t

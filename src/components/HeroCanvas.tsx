@@ -358,13 +358,14 @@ function OrbitalSpheresScene({
               />
             </mesh>
 
-            {/* Floating JetBrains Mono label — anchored 1:1 inside each sphere's moving group */}
+            {/* Floating JetBrains Mono label — mounted at [0,0,0] inside each sphere's moving group */}
             <Html
               center
-              position={[0, -(sphereRadius + (isMobile ? 0.19 : 0.34)), 0]}
+              position={[0, 0, 0]}
+              zIndexRange={[20, 0]}
               style={{
                 pointerEvents: isMobile && !labelsHidden ? 'auto' : 'none',
-                transition: 'opacity 260ms ease, transform 260ms ease',
+                transition: 'opacity 260ms ease',
                 opacity: labelsHidden
                   ? 0
                   : isHovered
@@ -372,24 +373,20 @@ function OrbitalSpheresScene({
                     : isDimmed
                       ? 0.25
                       : isMobile
-                        ? 0.92
-                        : 0.88,
-                transform:
-                  !isMobile && isHovered
-                    ? 'translateY(4px) scale(1.06)'
-                    : 'scale(1)',
+                        ? 0.94
+                        : 0.9,
               }}
             >
               <button
                 type="button"
                 tabIndex={labelsHidden ? -1 : 0}
                 onClick={() => onNavigate?.(sphere.href)}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full font-mono whitespace-nowrap uppercase transition-colors duration-200 ${
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full font-mono whitespace-nowrap uppercase transition-all duration-200 ${
                   isMobile
-                    ? 'border border-[var(--border-color)] bg-[var(--bg-primary)]/85 px-2 py-0.5 text-[9px] tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs'
+                    ? 'translate-y-[28px] border border-[var(--border-color)] bg-[var(--bg-primary)]/90 px-2 py-0.5 text-[9px] tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs'
                     : isHovered
-                      ? 'border border-transparent bg-[var(--accent)] px-3 py-1 text-xs font-medium tracking-[0.12em] text-[#FFFFFF] lg:text-sm'
-                      : 'border border-[var(--border-color)] bg-[var(--bg-primary)]/75 px-2.5 py-0.5 text-xs font-medium tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs lg:text-sm'
+                      ? 'translate-y-[52px] scale-105 border border-transparent bg-[var(--accent)] px-3 py-1 text-xs font-medium tracking-[0.12em] text-[#FFFFFF] lg:text-sm'
+                      : 'translate-y-[46px] border border-[var(--border-color)] bg-[var(--bg-primary)]/80 px-2.5 py-0.5 text-xs font-medium tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs lg:text-sm'
                 }`}
               >
                 <span>{labels[sphere.id]}</span>

@@ -143,6 +143,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       links: {
         home: 'Inicio',
         about: 'Sobre mí',
+        experience: 'Experiencia',
         work: 'Proyectos',
         underTheHood: '¿Qué estoy viendo?',
         contact: 'Contacto',
@@ -276,6 +277,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       links: {
         home: 'Home',
         about: 'About',
+        experience: 'Experience',
         work: 'Work',
         underTheHood: 'What am I looking at?',
         contact: 'Contact',

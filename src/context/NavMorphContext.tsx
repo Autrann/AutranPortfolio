@@ -60,7 +60,7 @@ export function NavMorphProvider({ children }: { children: ReactNode }) {
     gsap.killTweensOf(morphProgress)
     gsap.to(morphProgress, {
       current: 1,
-      duration: 0.8,
+      duration: 1.4,
       ease: 'power3.inOut',
       overwrite: true,
       onUpdate: () => {
@@ -91,7 +91,7 @@ export function NavMorphProvider({ children }: { children: ReactNode }) {
     gsap.killTweensOf(morphProgress)
     gsap.to(morphProgress, {
       current: 0,
-      duration: 0.75,
+      duration: 1.4,
       ease: 'power3.out',
       overwrite: true,
     })

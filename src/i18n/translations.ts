@@ -12,6 +12,7 @@ export interface TranslationDictionary {
     links: {
       home: string
       about: string
+      experience: string
       work: string
       underTheHood: string
       contact: string

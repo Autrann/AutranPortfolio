@@ -350,8 +350,8 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
   return (
     <section
       ref={sectionRef}
-      id="work"
-      aria-labelledby="work-heading"
+      id="projects"
+      aria-labelledby="projects-heading"
       data-xray="<ProjectsShowcase /> • Floating Preview / 3D Mobile"
       className="relative w-full border-t border-[var(--border-color)] bg-transparent px-5 py-20 text-[var(--text-primary)] transition-colors duration-500 sm:px-10 sm:py-28 lg:px-14 lg:py-36"
     >
@@ -362,7 +362,7 @@ export function ProjectsShowcase({ onSelectProject }: ProjectsShowcaseProps) {
             {t.projects.eyebrow}
           </p>
           <h2
-            id="work-heading"
+            id="projects-heading"
             className="text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.06] font-semibold tracking-tight text-[var(--text-primary)] transition-colors duration-500"
           >
             {t.projects.heading}

@@ -9,7 +9,7 @@ import { useXRay } from '../context/XRayContext'
 import { Magnetic } from './Magnetic'
 
 interface NavItemConfig {
-  id: 'home' | 'about' | 'experience' | 'work' | 'underTheHood' | 'contact'
+  id: 'home' | 'about' | 'experience' | 'projects' | 'underTheHood' | 'contact'
   href: string
 }
 
@@ -17,7 +17,7 @@ const NAV_ITEMS: readonly NavItemConfig[] = [
   { id: 'home', href: '#home' },
   { id: 'about', href: '#about' },
   { id: 'experience', href: '#experience' },
-  { id: 'work', href: '#work' },
+  { id: 'projects', href: '#projects' },
   { id: 'underTheHood', href: '#under-the-hood' },
   { id: 'contact', href: '#contact' },
 ]

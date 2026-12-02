@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Html, Lightformer } from '@react-three/drei'
+import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 import { useLanguage } from '../context/LanguageContext'
 import { useNavMorph } from '../context/NavMorphContext'
 import { useTheme } from '../context/ThemeContext'
 
+type SphereId = 'about' | 'experience' | 'projects' | 'underTheHood' | 'contact'
+
 interface SphereNavConfig {
-  id: 'about' | 'experience' | 'work' | 'underTheHood' | 'contact'
+  id: SphereId
   href: string
   /** Desktop angle around the wide peripheral ellipse (radians) */
   baseAngle: number
@@ -37,8 +40,8 @@ const SPHERES: readonly SphereNavConfig[] = [
     stagger: 0.04,
   },
   {
-    id: 'work',
-    href: '#work',
+    id: 'projects',
+    href: '#projects',
     baseAngle: 3.45,
     mobilePos: [0.28, 0.21],
     floatPhase: 2.6,
@@ -67,31 +70,35 @@ const DARK_REST_COLOR = new THREE.Color('#222229')
 const LIGHT_ACCENT_COLOR = new THREE.Color('#DB2777')
 const DARK_ACCENT_COLOR = new THREE.Color('#EC4899')
 const ZERO_EMISSIVE = new THREE.Color('#000000')
+const PROJ_VEC = new THREE.Vector3()
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
 
 interface OrbitalSpheresSceneProps {
   isMobile: boolean
   isDark: boolean
   prefersReducedMotion: boolean
-  labels: Record<SphereNavConfig['id'], string>
+  hoveredId: SphereId | null
+  onHoverChange: (id: SphereId | null) => void
+  onLabelsHiddenChange: (hidden: boolean) => void
+  labelRefs: RefObject<Array<HTMLButtonElement | null>>
   onNavigate?: (href: string) => void
-}
-
-function easeInOutCubic(t: number): number {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
 
 function OrbitalSpheresScene({
   isMobile,
   isDark,
   prefersReducedMotion,
-  labels,
+  hoveredId,
+  onHoverChange,
+  onLabelsHiddenChange,
+  labelRefs,
   onNavigate,
 }: OrbitalSpheresSceneProps) {
-  const { viewport } = useThree()
+  const { viewport, camera, size } = useThree()
   const { morphProgress, menuButtonRef } = useNavMorph()
-
-  const [hoveredId, setHoveredId] = useState<SphereNavConfig['id'] | null>(null)
-  const [labelsHidden, setLabelsHidden] = useState(false)
 
   const groupRefs = useRef<Array<THREE.Group | null>>([])
   const meshRefs = useRef<Array<THREE.Mesh | null>>([])
@@ -114,30 +121,21 @@ function OrbitalSpheresScene({
     [],
   )
 
-  // Manage pointer cursor on desktop hover
-  useEffect(() => {
-    if (isMobile) return
-    document.body.style.cursor = hoveredId ? 'pointer' : ''
-    return () => {
-      document.body.style.cursor = ''
-    }
-  }, [hoveredId, isMobile])
-
   useFrame((state, delta) => {
     const clampedDelta = Math.min(delta, 0.05)
     const elapsed = state.clock.getElapsedTime()
     const rawProgress = morphProgress.current
 
-    // Fade HTML labels rapidly once scrolling begins (> 0.12)
+    // Fade labels rapidly once scrolling begins (> 0.12)
     const shouldHideLabels = rawProgress > 0.12
     if (shouldHideLabels !== labelsHiddenRef.current) {
       labelsHiddenRef.current = shouldHideLabels
-      setLabelsHidden(shouldHideLabels)
+      onLabelsHiddenChange(shouldHideLabels)
     }
 
     // Smoothly brake orbit when hovering a sphere on desktop for effortless clicking
     const targetOrbitSpeed =
-      prefersReducedMotion || isMobile ? 0 : hoveredId ? 0.008 : 0.085
+      prefersReducedMotion || isMobile ? 0 : hoveredId !== null ? 0.008 : 0.085
     orbitSpeedRef.current = THREE.MathUtils.damp(
       orbitSpeedRef.current,
       targetOrbitSpeed,
@@ -174,6 +172,7 @@ function OrbitalSpheresScene({
       const mat = matRefs.current[idx]
       const ring = ringRefs.current[idx]
       const ringMat = ringMatRefs.current[idx]
+      const labelEl = labelRefs.current?.[idx] ?? null
       if (!group || !mesh || !mat) return
 
       // Hide spheres completely once condensed into the menu button (>= 0.85)
@@ -223,7 +222,17 @@ function OrbitalSpheresScene({
 
       // Hover & spotlight state (disabled once condensation starts)
       const isHovered = hoveredId === sphere.id && rawProgress < 0.12 && !isMobile
-      const isDimmed = hoveredId !== null && !isHovered && rawProgress < 0.12 && !isMobile
+      const isDimmed =
+        hoveredId !== null && !isHovered && rawProgress < 0.12 && !isMobile
+
+      // Project sphere center (posX, posY, posZ) directly to exact 2D screen pixels
+      if (labelEl) {
+        PROJ_VEC.set(posX, posY, posZ).project(camera)
+        const screenX = (PROJ_VEC.x * 0.5 + 0.5) * size.width
+        const screenY = (-PROJ_VEC.y * 0.5 + 0.5) * size.height
+        const offsetPx = isMobile ? 26 : isHovered ? 50 : 42
+        labelEl.style.transform = `translate3d(${screenX.toFixed(1)}px, ${(screenY + offsetPx).toFixed(1)}px, 0) translate(-50%, 0)`
+      }
 
       // Liquid anisotropic stretch during condensation flight
       const flightArc = Math.sin(t * Math.PI)
@@ -295,107 +304,66 @@ function OrbitalSpheresScene({
 
   return (
     <>
-      {SPHERES.map((sphere, idx) => {
-        const isHovered = hoveredId === sphere.id && !isMobile
-        const isDimmed = hoveredId !== null && !isHovered && !isMobile
-
-        return (
-          <group
-            key={sphere.id}
+      {SPHERES.map((sphere, idx) => (
+        <group
+          key={sphere.id}
+          ref={(el) => {
+            groupRefs.current[idx] = el
+          }}
+        >
+          {/* Interactive 3D sphere */}
+          <mesh
             ref={(el) => {
-              groupRefs.current[idx] = el
+              meshRefs.current[idx] = el
+            }}
+            onPointerOver={(event) => {
+              if (isMobile) return
+              event.stopPropagation()
+              onHoverChange(sphere.id)
+            }}
+            onPointerOut={() => {
+              if (isMobile) return
+              onHoverChange(null)
+            }}
+            onClick={(event) => {
+              event.stopPropagation()
+              onNavigate?.(sphere.href)
             }}
           >
-            {/* Interactive 3D sphere */}
-            <mesh
+            <sphereGeometry args={[sphereRadius, 36, 36]} />
+            <meshStandardMaterial
               ref={(el) => {
-                meshRefs.current[idx] = el
+                matRefs.current[idx] = el
               }}
-              onPointerOver={(event) => {
-                if (isMobile) return
-                event.stopPropagation()
-                setHoveredId(sphere.id)
-              }}
-              onPointerOut={() => {
-                if (isMobile) return
-                setHoveredId((prev) => (prev === sphere.id ? null : prev))
-              }}
-              onClick={(event) => {
-                event.stopPropagation()
-                onNavigate?.(sphere.href)
-              }}
-            >
-              <sphereGeometry args={[sphereRadius, 36, 36]} />
-              <meshStandardMaterial
-                ref={(el) => {
-                  matRefs.current[idx] = el
-                }}
-                color={initialRestColor}
-                emissive={ZERO_EMISSIVE}
-                emissiveIntensity={0}
-                metalness={isDark ? 0.42 : 0.12}
-                roughness={isDark ? 0.32 : 0.62}
-                transparent
-                opacity={1}
-              />
-            </mesh>
+              color={initialRestColor}
+              emissive={ZERO_EMISSIVE}
+              emissiveIntensity={0}
+              metalness={isDark ? 0.42 : 0.12}
+              roughness={isDark ? 0.32 : 0.62}
+              transparent
+              opacity={1}
+            />
+          </mesh>
 
-            {/* Expanding fine orbital ring on desktop hover */}
-            <mesh
+          {/* Expanding fine orbital ring on desktop hover */}
+          <mesh
+            ref={(el) => {
+              ringRefs.current[idx] = el
+            }}
+            scale={0.55}
+          >
+            <torusGeometry args={[sphereRadius * 1.12, 0.011, 16, 64]} />
+            <meshBasicMaterial
               ref={(el) => {
-                ringRefs.current[idx] = el
+                ringMatRefs.current[idx] = el
               }}
-              scale={0.55}
-            >
-              <torusGeometry args={[sphereRadius * 1.12, 0.011, 16, 64]} />
-              <meshBasicMaterial
-                ref={(el) => {
-                  ringMatRefs.current[idx] = el
-                }}
-                color={initialAccentColor}
-                transparent
-                opacity={0}
-              />
-            </mesh>
-
-            {/* Floating JetBrains Mono label — mounted at [0,0,0] inside each sphere's moving group */}
-            <Html
-              center
-              position={[0, 0, 0]}
-              zIndexRange={[20, 0]}
-              style={{
-                pointerEvents: isMobile && !labelsHidden ? 'auto' : 'none',
-                transition: 'opacity 260ms ease',
-                opacity: labelsHidden
-                  ? 0
-                  : isHovered
-                    ? 1
-                    : isDimmed
-                      ? 0.25
-                      : isMobile
-                        ? 0.94
-                        : 0.9,
-              }}
-            >
-              <button
-                type="button"
-                tabIndex={labelsHidden ? -1 : 0}
-                onClick={() => onNavigate?.(sphere.href)}
-                className={`flex cursor-pointer items-center gap-1.5 rounded-full font-mono whitespace-nowrap uppercase transition-all duration-200 ${
-                  isMobile
-                    ? 'translate-y-[28px] border border-[var(--border-color)] bg-[var(--bg-primary)]/90 px-2 py-0.5 text-[9px] tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs'
-                    : isHovered
-                      ? 'translate-y-[52px] scale-105 border border-transparent bg-[var(--accent)] px-3 py-1 text-xs font-medium tracking-[0.12em] text-[#FFFFFF] lg:text-sm'
-                      : 'translate-y-[46px] border border-[var(--border-color)] bg-[var(--bg-primary)]/80 px-2.5 py-0.5 text-xs font-medium tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs lg:text-sm'
-                }`}
-              >
-                <span>{labels[sphere.id]}</span>
-                {isHovered && <span aria-hidden="true">↓</span>}
-              </button>
-            </Html>
-          </group>
-        )
-      })}
+              color={initialAccentColor}
+              transparent
+              opacity={0}
+            />
+          </mesh>
+        </group>
+      ))}
     </>
   )
 }
@@ -408,6 +376,10 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
   const { isDark } = useTheme()
   const { t } = useLanguage()
   const { isMenuCondensed } = useNavMorph()
+
+  const labelRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const [hoveredId, setHoveredId] = useState<SphereId | null>(null)
+  const [labelsHidden, setLabelsHidden] = useState(false)
 
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined'
@@ -438,11 +410,20 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
     }
   }, [])
 
-  const labels = useMemo(
+  // Manage pointer cursor on desktop hover
+  useEffect(() => {
+    if (isMobile) return
+    document.body.style.cursor = hoveredId !== null ? 'pointer' : ''
+    return () => {
+      document.body.style.cursor = ''
+    }
+  }, [hoveredId, isMobile])
+
+  const labels = useMemo<Record<SphereId, string>>(
     () => ({
       about: t.nav.links.about,
       experience: t.nav.links.experience,
-      work: t.nav.links.work,
+      projects: t.nav.links.projects,
       underTheHood: t.nav.links.underTheHood,
       contact: t.nav.links.contact,
     }),
@@ -509,10 +490,63 @@ export function HeroCanvas({ onNavigate }: HeroCanvasProps) {
           isMobile={isMobile}
           isDark={isDark}
           prefersReducedMotion={prefersReducedMotion}
-          labels={labels}
+          hoveredId={hoveredId}
+          onHoverChange={setHoveredId}
+          onLabelsHiddenChange={setLabelsHidden}
+          labelRefs={labelRefs}
           onNavigate={onNavigate}
         />
       </Canvas>
+
+      {/* Pixel-exact 2D projected labels synced 1:1 to each 3D sphere */}
+      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        {SPHERES.map((sphere, idx) => {
+          const isHovered = hoveredId === sphere.id && !isMobile
+          const isDimmed = hoveredId !== null && !isHovered && !isMobile
+          const isVisible = !labelsHidden && !isMenuCondensed
+
+          return (
+            <button
+              key={sphere.id}
+              ref={(el) => {
+                labelRefs.current[idx] = el
+              }}
+              type="button"
+              tabIndex={isVisible ? 0 : -1}
+              onClick={() => onNavigate?.(sphere.href)}
+              onMouseEnter={() => {
+                if (!isMobile) setHoveredId(sphere.id)
+              }}
+              onMouseLeave={() => {
+                if (!isMobile) setHoveredId(null)
+              }}
+              style={{
+                opacity: !isVisible
+                  ? 0
+                  : isHovered
+                    ? 1
+                    : isDimmed
+                      ? 0.25
+                      : isMobile
+                        ? 0.95
+                        : 0.9,
+              }}
+              className={`absolute top-0 left-0 flex cursor-pointer items-center gap-1.5 rounded-full font-mono whitespace-nowrap uppercase transition-[opacity,background-color,color,border-color] duration-200 will-change-transform ${
+                isVisible ? 'pointer-events-auto' : 'pointer-events-none'
+              } ${
+                isMobile
+                  ? 'border border-[var(--border-color)] bg-[var(--bg-primary)]/90 px-2 py-0.5 text-[9px] tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs'
+                  : isHovered
+                    ? 'border border-transparent bg-[var(--accent)] px-3 py-1 text-xs font-medium tracking-[0.12em] text-[#FFFFFF] lg:text-sm'
+                    : 'border border-[var(--border-color)] bg-[var(--bg-primary)]/80 px-2.5 py-0.5 text-xs font-medium tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs lg:text-sm'
+              }`}
+            >
+              <span>{labels[sphere.id]}</span>
+              {isHovered && <span aria-hidden="true">↓</span>}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }

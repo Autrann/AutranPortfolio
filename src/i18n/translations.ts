@@ -13,7 +13,7 @@ export interface TranslationDictionary {
       home: string
       about: string
       experience: string
-      work: string
+      projects: string
       underTheHood: string
       contact: string
     }
@@ -144,7 +144,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         home: 'Inicio',
         about: 'Sobre mí',
         experience: 'Experiencia',
-        work: 'Proyectos',
+        projects: 'Proyectos',
         underTheHood: '¿Qué estoy viendo?',
         contact: 'Contacto',
       },
@@ -278,7 +278,7 @@ export const translations: Record<Language, TranslationDictionary> = {
         home: 'Home',
         about: 'About',
         experience: 'Experience',
-        work: 'Work',
+        projects: 'Projects',
         underTheHood: 'What am I looking at?',
         contact: 'Contact',
       },
@@ -325,7 +325,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       recognitionsLabel: 'Recognitions & Certifications',
     },
     projects: {
-      eyebrow: 'Selected Work',
+      eyebrow: 'Selected Projects',
       heading: 'Systems, applications, and interactive builds.',
       viewBadge: 'View',
       tapToExplore: 'Explore case',

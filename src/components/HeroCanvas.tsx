@@ -24,7 +24,7 @@ const SPHERES: readonly SphereNavConfig[] = [
     id: 'about',
     href: '#about',
     baseAngle: 0.72,
-    mobilePos: [-0.33, 0.23],
+    mobilePos: [-0.28, 0.21],
     floatPhase: 0.0,
     stagger: 0.0,
   },
@@ -32,7 +32,7 @@ const SPHERES: readonly SphereNavConfig[] = [
     id: 'experience',
     href: '#experience',
     baseAngle: 2.38,
-    mobilePos: [0.0, 0.28],
+    mobilePos: [0.0, 0.27],
     floatPhase: 1.3,
     stagger: 0.04,
   },
@@ -40,7 +40,7 @@ const SPHERES: readonly SphereNavConfig[] = [
     id: 'work',
     href: '#work',
     baseAngle: 3.45,
-    mobilePos: [0.33, 0.23],
+    mobilePos: [0.28, 0.21],
     floatPhase: 2.6,
     stagger: 0.08,
   },
@@ -48,7 +48,7 @@ const SPHERES: readonly SphereNavConfig[] = [
     id: 'underTheHood',
     href: '#under-the-hood',
     baseAngle: 4.78,
-    mobilePos: [-0.25, -0.21],
+    mobilePos: [-0.22, -0.11],
     floatPhase: 3.9,
     stagger: 0.12,
   },
@@ -56,7 +56,7 @@ const SPHERES: readonly SphereNavConfig[] = [
     id: 'contact',
     href: '#contact',
     baseAngle: 5.95,
-    mobilePos: [0.25, -0.21],
+    mobilePos: [0.22, -0.11],
     floatPhase: 5.1,
     stagger: 0.16,
   },
@@ -186,10 +186,11 @@ function OrbitalSpheresScene({
       // Base orbital / arc position
       const floatY = prefersReducedMotion
         ? 0
-        : Math.sin(elapsed * 1.15 + sphere.floatPhase) * (isMobile ? 0.05 : 0.09)
-      const floatZ = prefersReducedMotion
-        ? 0
-        : Math.cos(elapsed * 0.9 + sphere.floatPhase) * 0.14
+        : Math.sin(elapsed * 1.15 + sphere.floatPhase) * (isMobile ? 0.028 : 0.09)
+      const floatZ =
+        prefersReducedMotion || isMobile
+          ? 0
+          : Math.cos(elapsed * 0.9 + sphere.floatPhase) * 0.14
 
       let ox: number
       let oy: number
@@ -290,7 +291,7 @@ function OrbitalSpheresScene({
     })
   })
 
-  const sphereRadius = isMobile ? 0.24 : 0.31
+  const sphereRadius = isMobile ? 0.195 : 0.31
 
   return (
     <>
@@ -357,10 +358,10 @@ function OrbitalSpheresScene({
               />
             </mesh>
 
-            {/* Floating JetBrains Mono label */}
+            {/* Floating JetBrains Mono label — anchored 1:1 inside each sphere's moving group */}
             <Html
               center
-              position={[0, -(sphereRadius + (isMobile ? 0.24 : 0.32)), 0]}
+              position={[0, -(sphereRadius + (isMobile ? 0.19 : 0.34)), 0]}
               style={{
                 pointerEvents: isMobile && !labelsHidden ? 'auto' : 'none',
                 transition: 'opacity 260ms ease, transform 260ms ease',
@@ -369,23 +370,26 @@ function OrbitalSpheresScene({
                   : isHovered
                     ? 1
                     : isDimmed
-                      ? 0.22
+                      ? 0.25
                       : isMobile
-                        ? 0.9
-                        : 0.65,
-                transform: isHovered ? 'translateY(4px) scale(1.06)' : 'scale(1)',
+                        ? 0.92
+                        : 0.88,
+                transform:
+                  !isMobile && isHovered
+                    ? 'translateY(4px) scale(1.06)'
+                    : 'scale(1)',
               }}
             >
               <button
                 type="button"
                 tabIndex={labelsHidden ? -1 : 0}
                 onClick={() => onNavigate?.(sphere.href)}
-                className={`flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 font-mono whitespace-nowrap uppercase transition-colors duration-200 ${
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full font-mono whitespace-nowrap uppercase transition-colors duration-200 ${
                   isMobile
-                    ? 'border border-[var(--border-color)] bg-[var(--bg-primary)]/85 text-[9px] tracking-[0.12em] text-[var(--text-primary)] backdrop-blur-xs'
+                    ? 'border border-[var(--border-color)] bg-[var(--bg-primary)]/85 px-2 py-0.5 text-[9px] tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs'
                     : isHovered
-                      ? 'bg-[var(--accent)] text-[10px] font-medium tracking-[0.14em] text-[#FFFFFF]'
-                      : 'text-[10px] tracking-[0.14em] text-[var(--text-secondary)]'
+                      ? 'border border-transparent bg-[var(--accent)] px-3 py-1 text-xs font-medium tracking-[0.12em] text-[#FFFFFF] lg:text-sm'
+                      : 'border border-[var(--border-color)] bg-[var(--bg-primary)]/75 px-2.5 py-0.5 text-xs font-medium tracking-[0.11em] text-[var(--text-primary)] backdrop-blur-xs lg:text-sm'
                 }`}
               >
                 <span>{labels[sphere.id]}</span>
